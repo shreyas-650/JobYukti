@@ -1,0 +1,1 @@
+"""JobYukti personal job finder."""

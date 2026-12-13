@@ -1,0 +1,531 @@
+{
+  "scored_utc": "2026-12-11T18:27:47.606908+00:00",
+  "labels_sha256": "316088edcb5d424b75eff1a6af405c57788f30327002528080b88bbd5c2409eb",
+  "profile_sha256": "7ace054fb071c79653fc003912737cbef0750394eed1c344824f52b499e5b949",
+  "model": "llama3.2:latest",
+  "api_cost_usd": 0,
+  "rows": [
+    {
+      "company": "Global Technology Solutions",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 8,
+      "fp": 0,
+      "warning": "Review the posting: 7 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 7 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "Exactable",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 1,
+      "fn": 10,
+      "fp": 0,
+      "warning": "Review the posting: 18 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 18 model items failed evidence validation.",
+        "Confirm requirement: Strong fundamentals in programming"
+      ],
+      "clauses": [
+        "Strong fundamentals in programming"
+      ]
+    },
+    {
+      "company": "NaviByte Innovations",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 3,
+      "fp": 0,
+      "warning": "Review the posting: 11 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 11 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "Quantum Byte Studios",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 11,
+      "fp": 0,
+      "warning": "Review the posting: 31 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 31 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "MV Tech Labs",
+      "actual": "Needs review",
+      "expected": "Eligible",
+      "tp": 5,
+      "fn": 0,
+      "fp": 4,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Verified Certificate + LOR + Fast-Track PPO",
+        "Confirm requirement: Foundational knowledge of Python programming and familiarity with PyTorch, TensorFlow, or Keras",
+        "Confirm requirement: Basic understanding of modern LLM concepts (tokenization, transformers, embeddings, prompt optimization)",
+        "Confirm requirement: High degree of self-motivation, clear written communication, and ability to collaborate remotely via GitHub and Slack",
+        "Confirm requirement: Open to college students fulfilling mandatory university internship credits or self-learners building an industry portfolio",
+        "Confirm requirement: Official Verified Experience Certificate & accredited university project sign-off",
+        "Confirm requirement: Personalized Letter of Recommendation (LOR) from senior engineering leadership",
+        "Confirm requirement: Fast-track PPO (Pre-Placement Offer) interview for paid engineering roles"
+      ],
+      "clauses": [
+        "Verified Certificate + LOR + Fast-Track PPO",
+        "Foundational knowledge of Python programming and familiarity with PyTorch, TensorFlow, or Keras",
+        "Basic understanding of modern LLM concepts (tokenization, transformers, embeddings, prompt optimization)",
+        "High degree of self-motivation, clear written communication, and ability to collaborate remotely via GitHub and Slack",
+        "Open to college students fulfilling mandatory university internship credits or self-learners building an industry portfolio",
+        "Official Verified Experience Certificate & accredited university project sign-off",
+        "Personalized Letter of Recommendation (LOR) from senior engineering leadership",
+        "Fast-track PPO (Pre-Placement Offer) interview for paid engineering roles"
+      ]
+    },
+    {
+      "company": "Forma.ai",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 3,
+      "fp": 0,
+      "warning": "Review the posting: 15 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 15 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "QuantoByte",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 2,
+      "fn": 4,
+      "fp": 3,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Unpaid",
+        "Confirm requirement: Remote",
+        "Confirm requirement: India",
+        "Confirm requirement: 2 Months",
+        "Meets: 0-2 Years"
+      ],
+      "clauses": [
+        "0-2 Years",
+        "Unpaid",
+        "Remote",
+        "India",
+        "2 Months"
+      ]
+    },
+    {
+      "company": "DSCYBER",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 1,
+      "fn": 1,
+      "fp": 5,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Final-year students in technical or related fields across Gujarat",
+        "Confirm requirement: Final-year diploma students",
+        "Confirm requirement: Stipend-based",
+        "Confirm requirement: Maximum advertised stipend guaranteed for all candidates",
+        "Confirm requirement: College No Objection Certificate (NOC) mandatory",
+        "Confirm requirement: Final-year students in design, engineering, or related fields across Gujarat"
+      ],
+      "clauses": [
+        "Final-year students in technical or related fields across Gujarat",
+        "Final-year diploma students",
+        "Stipend-based",
+        "Maximum advertised stipend guaranteed for all candidates",
+        "College No Objection Certificate (NOC) mandatory",
+        "Final-year students in design, engineering, or related fields across Gujarat"
+      ]
+    },
+    {
+      "company": "SMEClabs",
+      "actual": "Needs review",
+      "expected": "Ineligible",
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "warning": "Review the posting: 10 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 10 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "Tekravio",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 2,
+      "fn": 12,
+      "fp": 0,
+      "warning": "Review the posting: 11 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 11 model items failed evidence validation.",
+        "Confirm requirement: portfolio required",
+        "Meets: Available to work full-time"
+      ],
+      "clauses": [
+        "portfolio required",
+        "Available to work full-time"
+      ]
+    },
+    {
+      "company": "Kodryx AI",
+      "actual": "Needs review",
+      "expected": "Eligible",
+      "tp": 0,
+      "fn": 4,
+      "fp": 0,
+      "warning": "Review the posting: 4 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 4 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "LucentraCode",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 5,
+      "fn": 2,
+      "fp": 8,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Working knowledge of TypeScript, JavaScript, or Node.js",
+        "Confirm requirement: Comfort using a terminal, Git, and software projects with existing code",
+        "Confirm requirement: Care when handling permissions, secrets, model output, and changes to a repository",
+        "Confirm requirement: Clear communication and a thoughtful approach to investigating and verifying software changes",
+        "Confirm requirement: Building command line tools or other developer software",
+        "Confirm requirement: Working with multiple model providers, AI agents, repository context, or Smart Auto style model selection",
+        "Confirm requirement: Using tests to check AI assisted code changes and integrations",
+        "Confirm requirement: Contributing to open source software or developer documentation",
+        "Confirm requirement: Fully remote",
+        "Confirm requirement: India",
+        "Confirm requirement: 28 October 2026"
+      ],
+      "clauses": [
+        "Working knowledge of TypeScript, JavaScript, or Node.js",
+        "Comfort using a terminal, Git, and software projects with existing code",
+        "Care when handling permissions, secrets, model output, and changes to a repository",
+        "Clear communication and a thoughtful approach to investigating and verifying software changes",
+        "Building command line tools or other developer software",
+        "Working with multiple model providers, AI agents, repository context, or Smart Auto style model selection",
+        "Using tests to check AI assisted code changes and integrations",
+        "Contributing to open source software or developer documentation",
+        "Fully remote",
+        "India",
+        "28 October 2026"
+      ]
+    },
+    {
+      "company": "Orange Essence Technologies",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 10,
+      "fn": 2,
+      "fp": 0,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Demonstrated experience building with RAG \u2014 ideally a project, GitHub repo, or write-up we can look at.",
+        "Confirm requirement: Familiarity with LLM prompt engineering patterns and at least one SLM you've fine-tuned or deployed.",
+        "Confirm requirement: Proficiency in Python and at least one ML framework (PyTorch, Hugging Face Transformers, or equivalent).",
+        "Confirm requirement: Working knowledge of vector embeddings, chunking strategies, and retrieval evaluation.",
+        "Confirm requirement: Experience with LangChain, LlamaIndex, Pinecone, Qdrant, Weaviate, or pgvector.",
+        "Confirm requirement: Bachelor's degree in Computer Science, AI/ML, Data Science, or equivalent self-taught experience we can verify."
+      ],
+      "clauses": [
+        "Demonstrated experience building with RAG \u2014 ideally a project, GitHub repo, or write-up we can look at.",
+        "Familiarity with LLM prompt engineering patterns and at least one SLM you've fine-tuned or deployed.",
+        "Proficiency in Python and at least one ML framework (PyTorch, Hugging Face Transformers, or equivalent).",
+        "Working knowledge of vector embeddings, chunking strategies, and retrieval evaluation.",
+        "Experience with LangChain, LlamaIndex, Pinecone, Qdrant, Weaviate, or pgvector.",
+        "Bachelor's degree in Computer Science, AI/ML, Data Science, or equivalent self-taught experience we can verify."
+      ]
+    },
+    {
+      "company": "DigiRashtra",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 5,
+      "fn": 1,
+      "fp": 1,
+      "warning": "Review the posting: 1 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 1 model items failed evidence validation.",
+        "Confirm requirement: Basic knowledge of Python",
+        "Confirm requirement: Basic understanding of statistics and data concepts, or a strong willingness to learn them",
+        "Confirm requirement: Basic understanding of Git and GitHub",
+        "Confirm requirement: A laptop with a stable internet connection",
+        "Confirm requirement: Ability to work independently and meet deadlines",
+        "Non-blocking: Good communication skills and openness to feedback"
+      ],
+      "clauses": [
+        "Basic knowledge of Python",
+        "Basic understanding of statistics and data concepts, or a strong willingness to learn them",
+        "Basic understanding of Git and GitHub",
+        "A laptop with a stable internet connection",
+        "Ability to work independently and meet deadlines"
+      ]
+    },
+    {
+      "company": "LaunchPixel",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 5,
+      "fn": 1,
+      "fp": 6,
+      "warning": "Review the posting: 5 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 5 model items failed evidence validation.",
+        "Confirm requirement: You should be a student or a recent grad, usually from CS or IT, though we don't mind your branch if you can code.",
+        "Confirm requirement: You've built at least one project with React and you know a bit of Node.",
+        "Confirm requirement: Git shouldn't scare you, and neither should reading someone else's code.",
+        "Confirm requirement: You should be able to rate your MERN skills from 1 to 10.",
+        "Confirm requirement: You should be able to tell us how many hours a day you can give.",
+        "Confirm requirement: You should be able to tell us how long you want to intern.",
+        "Confirm requirement: You should be able to tell us when you can start.",
+        "Confirm requirement: You should be able to tell us why you want to intern with us.",
+        "Confirm requirement: You should be able to confirm that you're a student or recent grad."
+      ],
+      "clauses": [
+        "You should be a student or a recent grad, usually from CS or IT, though we don't mind your branch if you can code.",
+        "You've built at least one project with React and you know a bit of Node.",
+        "Git shouldn't scare you, and neither should reading someone else's code.",
+        "You should be able to rate your MERN skills from 1 to 10.",
+        "You should be able to tell us how many hours a day you can give.",
+        "You should be able to tell us how long you want to intern.",
+        "You should be able to tell us when you can start.",
+        "You should be able to tell us why you want to intern with us.",
+        "You should be able to confirm that you're a student or recent grad."
+      ]
+    },
+    {
+      "company": "Surya Informatics",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 3,
+      "fn": 1,
+      "fp": 0,
+      "warning": "Review the posting: 1 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 1 model items failed evidence validation.",
+        "Confirm requirement: Basic knowledge of Python",
+        "Confirm requirement: 3-6 months duration",
+        "Confirm requirement: Location: Chennai"
+      ],
+      "clauses": [
+        "Basic knowledge of Python",
+        "3-6 months duration",
+        "Location: Chennai"
+      ]
+    },
+    {
+      "company": "Adhoc Softwares",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 2,
+      "fn": 2,
+      "fp": 2,
+      "warning": "Review the posting: 11 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 11 model items failed evidence validation.",
+        "Confirm requirement: Final-year students, pre-final-year students, and recent graduates",
+        "Confirm requirement: Duration of 2-3 months",
+        "Confirm requirement: Python & AI / ML Intern",
+        "Confirm requirement: Coimbatore (On-site)"
+      ],
+      "clauses": [
+        "Final-year students, pre-final-year students, and recent graduates",
+        "Duration of 2-3 months",
+        "Python & AI / ML Intern",
+        "Coimbatore (On-site)"
+      ]
+    },
+    {
+      "company": "KnackLabs",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 6,
+      "fn": 1,
+      "fp": 4,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Strong foundation in Python and ML fundamentals",
+        "Confirm requirement: Built at least one working RAG or agent-based system independently",
+        "Confirm requirement: Familiar with LangChain/LangGraph or similar frameworks",
+        "Confirm requirement: Deployed at least one project (GitHub + live demo preferred)",
+        "Confirm requirement: Able to explain design decisions confidently",
+        "Confirm requirement: Real production exposure (not dummy projects)",
+        "Confirm requirement: Hands-on learning in GenAI, LLMs, RAG, and multi-agent systems",
+        "Confirm requirement: Mentorship from experienced AI engineers",
+        "Confirm requirement: High-conversion opportunity to full-time role",
+        "Non-blocking: Strong curiosity and ownership mindset",
+        "Non-blocking: Strong CS fundamentals (DSA + problem-solving) are a baseline expectation"
+      ],
+      "clauses": [
+        "Strong foundation in Python and ML fundamentals",
+        "Built at least one working RAG or agent-based system independently",
+        "Familiar with LangChain/LangGraph or similar frameworks",
+        "Deployed at least one project (GitHub + live demo preferred)",
+        "Able to explain design decisions confidently",
+        "Real production exposure (not dummy projects)",
+        "Hands-on learning in GenAI, LLMs, RAG, and multi-agent systems",
+        "Mentorship from experienced AI engineers",
+        "High-conversion opportunity to full-time role"
+      ]
+    },
+    {
+      "company": "Crizac",
+      "actual": "Needs review",
+      "expected": "Eligible",
+      "tp": 0,
+      "fn": 5,
+      "fp": 0,
+      "warning": "Review the posting: 5 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 5 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "Taskly",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 7,
+      "fn": 2,
+      "fp": 3,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Python you can write without a tutorial open: functions, files, API calls and reading JSON.",
+        "Confirm requirement: A project that calls an LLM API (OpenAI, Anthropic, Groq, Gemini or a local model) and that you can walk us through, such as a chatbot or a classifier.",
+        "Confirm requirement: The basics of machine learning from coursework or self-study: train and test splits, precision and recall, and overfitting.",
+        "Confirm requirement: A working grasp of embeddings and cosine similarity, enough to explain them to a friend.",
+        "Confirm requirement: Git, and the habit of writing down what you tried and what happened.",
+        "Confirm requirement: Availability to commit to the internship\u2019s hours for its full six months, including the 8:30\u201310:30 am Eastern window on weekdays.",
+        "Confirm requirement: Education: Final-year students and recent graduates in computer science, data science, statistics or a related field are welcome, and so are self-taught builders."
+      ],
+      "clauses": [
+        "Python you can write without a tutorial open: functions, files, API calls and reading JSON.",
+        "A project that calls an LLM API (OpenAI, Anthropic, Groq, Gemini or a local model) and that you can walk us through, such as a chatbot or a classifier.",
+        "The basics of machine learning from coursework or self-study: train and test splits, precision and recall, and overfitting.",
+        "A working grasp of embeddings and cosine similarity, enough to explain them to a friend.",
+        "Git, and the habit of writing down what you tried and what happened.",
+        "Availability to commit to the internship\u2019s hours for its full six months, including the 8:30\u201310:30 am Eastern window on weekdays.",
+        "Education: Final-year students and recent graduates in computer science, data science, statistics or a related field are welcome, and so are self-taught builders."
+      ]
+    },
+    {
+      "company": "TheInterviews",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 10,
+      "fp": 0,
+      "warning": "Review the posting: 14 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 14 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "ByteHubble",
+      "actual": "Needs review",
+      "expected": "Eligible",
+      "tp": 3,
+      "fn": 0,
+      "fp": 3,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Six-month research internship on retrieval, agents, and evaluation",
+        "Confirm requirement: Open to final-year students and fresh graduates",
+        "Confirm requirement: Remote \u2014 India",
+        "Confirm requirement: Internship",
+        "Confirm requirement: Posted Jul 1, 2026",
+        "Meets: 0\u20131 years"
+      ],
+      "clauses": [
+        "Six-month research internship on retrieval, agents, and evaluation",
+        "Open to final-year students and fresh graduates",
+        "Remote \u2014 India",
+        "Internship",
+        "0\u20131 years",
+        "Posted Jul 1, 2026"
+      ]
+    },
+    {
+      "company": "J33.AI",
+      "actual": "Needs review",
+      "expected": "Eligible",
+      "tp": 3,
+      "fn": 0,
+      "fp": 3,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Working knowledge of Python or JavaScript/TypeScript",
+        "Confirm requirement: Some hands-on time with an LLM API or an agent framework",
+        "Confirm requirement: Careful thinking about edge cases and failure modes",
+        "Confirm requirement: One email with the role in the subject line",
+        "Confirm requirement: Resume, as a PDF or a link",
+        "Confirm requirement: GitHub, portfolio, or anything else you've built",
+        "Non-blocking: Clear written communication"
+      ],
+      "clauses": [
+        "Working knowledge of Python or JavaScript/TypeScript",
+        "Some hands-on time with an LLM API or an agent framework",
+        "Careful thinking about edge cases and failure modes",
+        "One email with the role in the subject line",
+        "Resume, as a PDF or a link",
+        "GitHub, portfolio, or anything else you've built"
+      ]
+    },
+    {
+      "company": "Carousell Group",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 6,
+      "fp": 0,
+      "warning": "Review the posting: 15 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 15 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "Blueberry Labs Private Limited",
+      "actual": "Needs review",
+      "expected": "Ineligible",
+      "tp": 4,
+      "fn": 1,
+      "fp": 2,
+      "warning": "Review the posting: 1 model items failed evidence validation.",
+      "reasons": [
+        "Does not meet: Final year graduates from Only Reputed Institutes like IITs,IIIT, NITs",
+        "Review the posting: 1 model items failed evidence validation.",
+        "Confirm requirement: Experience/ Strong Knowledge in PHP , MYSQL",
+        "Confirm requirement: Basic Understanding of Symfony, analysis,Elasticsearch",
+        "Confirm requirement: Duration: The Internship is for 6 months with stipend",
+        "Confirm requirement: Shift : Day shift"
+      ],
+      "clauses": [
+        "Final year graduates from Only Reputed Institutes like IITs,IIIT, NITs",
+        "Experience/ Strong Knowledge in PHP , MYSQL",
+        "Basic Understanding of Symfony, analysis,Elasticsearch",
+        "Duration: The Internship is for 6 months with stipend",
+        "Shift : Day shift"
+      ]
+    }
+  ]
+}

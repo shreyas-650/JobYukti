@@ -1,0 +1,424 @@
+{
+  "sealed_utc": "2026-12-11T18:22:05.339075+00:00",
+  "snapshots": "data\\audits\\20261211T182205Z\\inputs.json",
+  "profile_sha256": "7ace054fb071c79653fc003912737cbef0750394eed1c344824f52b499e5b949",
+  "rules_sha256": {
+    "jobyukti\\matching\\actions.py": "e7926c8e098b60a9e8c19a88ea924d42587c55bb27fc8b052dbffdf15638198d",
+    "jobyukti\\matching\\criteria.py": "4cc9db583bf23c8d96fdaca43f50e4391d9e2ea1b7ecd8fbd1d82207a9c8b2ee",
+    "jobyukti\\matching\\engine.py": "203493c3315bab8ee6ae9631591f05e0f92220c677850cf152b6121496c7ff20",
+    "jobyukti\\matching\\experience.py": "cef7f7c0cce1a480ea37ae3db92a92ed646e1d7ea6e48b7bef396dfec176db91",
+    "jobyukti\\matching\\extractor.py": "2536d6173a952d294997130687615b338854776329a004a33855ce572225f73c",
+    "jobyukti\\matching\\questions.py": "4ae4430da989b27488e847f7870938a3d4d13893b8b19f64ff90d604ff33c553",
+    "jobyukti\\matching\\__init__.py": "fa99b69fe1bb71068ac7df73690267328e86bca92ef6f1eb271d4f6066b9228c"
+  },
+  "model": "llama3.2:latest",
+  "method": "Hand-labeled before scoring using the saved profile. Positives are human assessments of substantive qualifications, not exact UI answer-key matches. Duration availability permits shorter terms. Multi-role pages scoped to the chosen role and shared conditions. Prior employer names checked against previous evaluation files and saved listings.",
+  "jobs": [
+    {
+      "company": "Global Technology Solutions",
+      "title": "Software Development Intern",
+      "url": "https://www.gtsltd.in/jobs/software-development-intern",
+      "expected": "Needs review",
+      "mandatory": [
+        "Students and recent graduates",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Git",
+        "laptop",
+        "stable internet connection",
+        "a few hours each week"
+      ],
+      "basis": "HTML/CSS and equipment unconfirmed.",
+      "body_sha256": "1a0ac1c51cb633ed00378d52c8fc4f47cdf85d991fab35bde7f19913d13815c8"
+    },
+    {
+      "company": "Exactable",
+      "title": "Software Development Intern – Full Stack",
+      "url": "https://exactable.in/careers/software-dev-fullstack",
+      "expected": "Needs review",
+      "mandatory": [
+        "fundamentals in programming",
+        "web development concepts",
+        "Git",
+        "collaborative workflows",
+        "full tech stack",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "Python",
+        "PostgreSQL",
+        "APIs"
+      ],
+      "basis": "Next.js and PostgreSQL unconfirmed.",
+      "body_sha256": "f82e99918196f20c3fd3d7505afd54f959be892d7ef8d8d34ce1e39df4e051a5"
+    },
+    {
+      "company": "NaviByte Innovations",
+      "title": "React.js Developer Intern",
+      "url": "https://www.navibyte.in/career",
+      "expected": "Needs review",
+      "mandatory": [
+        "college students",
+        "Pune (On-site)",
+        "3-6 months"
+      ],
+      "basis": "Pune attendance unconfirmed.",
+      "body_sha256": "c52968428fd39e9b8ace4824233e6cc28e8fa01c571ad63a3ff0b6c10f815d2b"
+    },
+    {
+      "company": "Quantum Byte Studios",
+      "title": "App Development Intern",
+      "url": "https://quantumbytestudios.in/careers?role=app-development-intern",
+      "expected": "Needs review",
+      "mandatory": [
+        "6 months",
+        "Eligible streams",
+        "Basics of JavaScript or Dart",
+        "HTML",
+        "CSS",
+        "REST",
+        "JSON",
+        "basic SQL",
+        "Git/GitHub basics",
+        "One finished project",
+        "explain and fix AI-generated code"
+      ],
+      "basis": "HTML and CSS unconfirmed.",
+      "body_sha256": "a8b3d19cfd1a611e0e0a3152c61d0e0fa23aaa22bccb4ce5f6e15b848c84218f"
+    },
+    {
+      "company": "MV Tech Labs",
+      "title": "Remote AI & Machine Learning Intern",
+      "url": "https://mvtechlabs.com/careers/",
+      "expected": "Eligible",
+      "mandatory": [
+        "Foundational knowledge of Python",
+        "PyTorch, TensorFlow, or Keras",
+        "modern LLM concepts",
+        "collaborate remotely via GitHub and Slack",
+        "self-learners building an industry portfolio"
+      ],
+      "basis": "Python, TensorFlow, LLM projects, GitHub and independent AI portfolio. Remote collaboration treated as a work arrangement.",
+      "body_sha256": "87653473e369c813c4764e2ce834e3f48c14f3edb4bdf3ae31c2ed7446637bfe"
+    },
+    {
+      "company": "Forma.ai",
+      "title": "Analytics Engineer Intern",
+      "url": "https://job-boards.greenhouse.io/formaaiinc3/jobs/4235664005",
+      "expected": "Needs review",
+      "mandatory": [
+        "Experience in Python development",
+        "SQL and/or Pandas",
+        "automated data ingestion and ETL/ELT pipelines"
+      ],
+      "basis": "Automated ETL experience unconfirmed.",
+      "body_sha256": "9dec0e8dd3689e7079047aaf2556b398fbf612b5f14d93dfc427afbf9defa146"
+    },
+    {
+      "company": "QuantoByte",
+      "title": "Backend Developer Intern",
+      "url": "https://quantobyte.com/careers/",
+      "expected": "Needs review",
+      "mandatory": [
+        "2 Months",
+        "0-2 Years",
+        "Node.js",
+        "Express",
+        "REST APIs",
+        "Databases"
+      ],
+      "basis": "Express unconfirmed.",
+      "body_sha256": "dc1df2731c5307239bee03c81aa344e81ed7d7d267d948b94045a52615647e6f"
+    },
+    {
+      "company": "DSCYBER",
+      "title": "Data Science Intern",
+      "url": "https://dscyber.in/careers/internships",
+      "expected": "Needs review",
+      "mandatory": [
+        "Final-year students in technical or related fields across Gujarat",
+        "12 Weeks"
+      ],
+      "basis": "Regional restriction unconfirmed. Technology curriculum is training content.",
+      "body_sha256": "9afcd054c83269c8a70dd71177b0350e7f4305ffa4d14cff9a90395cd0a4d4ef"
+    },
+    {
+      "company": "SMEClabs",
+      "title": "Software Engineer Intern (BCA)",
+      "url": "https://www.smeclabs.com/careers/software-engineer-intern-bca/",
+      "expected": "Ineligible",
+      "mandatory": [
+        "A BCA degree",
+        "no work experience yet"
+      ],
+      "basis": "B.Tech candidate, posting limited to BCA graduates.",
+      "body_sha256": "aec50619a885fb42e6fa85c6cf0a35a39b21d931977c4abc3c569170fbc02c0c"
+    },
+    {
+      "company": "Tekravio",
+      "title": "Junior Data Analyst",
+      "url": "https://tekravio.com/careers",
+      "expected": "Needs review",
+      "mandatory": [
+        "Full-time",
+        "0–1 yr",
+        "GitHub",
+        "Kaggle",
+        "portfolio required",
+        "Python",
+        "Pandas",
+        "SQL",
+        "MySQL",
+        "PostgreSQL",
+        "Power BI",
+        "Tableau",
+        "Statistics",
+        "ML"
+      ],
+      "basis": "Kaggle and BI portfolio unconfirmed.",
+      "body_sha256": "7ba4d273c3d521bab06e7f40c4042f30b4fc276e6955c43a84c3948b61fa5a20"
+    },
+    {
+      "company": "Kodryx AI",
+      "title": "AI Engineer Intern",
+      "url": "https://kodryx.ai/jobs/ai-engineer-intern/",
+      "expected": "Eligible",
+      "mandatory": [
+        "2–3 Months",
+        "Python",
+        "AI/ML fundamentals",
+        "LangChain, OpenAI API, or Hugging Face"
+      ],
+      "basis": "Confirmed Python, machine learning and LangChain. Available for a term longer than the minimum.",
+      "body_sha256": "4075051719492cb2c06a1c3f0a006a8365cb34fe92f2dd81472c627def153968"
+    },
+    {
+      "company": "LucentraCode",
+      "title": "AI Engineer Intern",
+      "url": "https://lucentracode.com/careers/ai-engineer-intern",
+      "expected": "Needs review",
+      "mandatory": [
+        "TypeScript, JavaScript, or Node.js",
+        "Interest in AI coding tools",
+        "terminal",
+        "Git",
+        "existing code",
+        "handling permissions",
+        "based in India"
+      ],
+      "basis": "Terminal and permission-management skills unconfirmed.",
+      "body_sha256": "8f9aec2edd2b75b113ee8ac6d67bdad49f84e8c90d4dbfeee07352357f9b7597"
+    },
+    {
+      "company": "Orange Essence Technologies",
+      "title": "AI Engineer Internship",
+      "url": "https://oetech.co/careers",
+      "expected": "Needs review",
+      "mandatory": [
+        "6 Months",
+        "experience building with RAG",
+        "LLM prompt engineering",
+        "SLM you've fine-tuned or deployed",
+        "Proficiency in Python",
+        "at least one ML framework",
+        "vector embeddings",
+        "chunking strategies",
+        "retrieval evaluation",
+        "LangChain, LlamaIndex",
+        "Bachelor's degree",
+        "laptop with a stable internet connection"
+      ],
+      "basis": "SLM deployment and equipment unconfirmed.",
+      "body_sha256": "7fb542abdf7ecfaab2562f525d9593407879dcb5dadcfed764dfd084f188c3fb"
+    },
+    {
+      "company": "DigiRashtra",
+      "title": "Data Science Intern",
+      "url": "https://digirashtra.in/careers/internships/data-science-intern",
+      "expected": "Needs review",
+      "mandatory": [
+        "1-3 Months",
+        "Basic knowledge of Python",
+        "statistics and data concepts",
+        "Git and GitHub",
+        "laptop",
+        "stable internet connection"
+      ],
+      "basis": "Home equipment and internet unconfirmed.",
+      "body_sha256": "0d330c5422319e832f3e6970e3079244263196e5f3b180ad4f394ef0533ad6c5"
+    },
+    {
+      "company": "LaunchPixel",
+      "title": "AI-Powered MERN Stack Developer Intern",
+      "url": "https://careers.launchpixel.in/ai-powered-mern-stack-developer-intern",
+      "expected": "Needs review",
+      "mandatory": [
+        "3 to 6 months",
+        "student or a recent grad",
+        "at least one project with React",
+        "know a bit of Node",
+        "Git",
+        "reading someone else's code"
+      ],
+      "basis": "Prior React project unconfirmed.",
+      "body_sha256": "0f95afaad8a3d3f5b46165843a8592e681f8a985842f1ec237d5936015e7480e"
+    },
+    {
+      "company": "Surya Informatics",
+      "title": "Python Developer Intern",
+      "url": "https://www.suryainformatics.com/careers/",
+      "expected": "Needs review",
+      "mandatory": [
+        "Chennai",
+        "3-6 Months",
+        "Basic knowledge of Python",
+        "Interest in programming"
+      ],
+      "basis": "Chennai availability unconfirmed.",
+      "body_sha256": "99f3d0aa50b50a493c1cd90a196c309a610388e267472d5217adf134b238c6b1"
+    },
+    {
+      "company": "Adhoc Softwares",
+      "title": "Python & AI / ML Intern",
+      "url": "https://www.adhocsoftwares.com/internship/",
+      "expected": "Needs review",
+      "mandatory": [
+        "2 – 3 Months",
+        "Coimbatore (On-site)",
+        "B.E / B.Tech / M.Sc Data Science",
+        "Final-year students, pre-final-year students"
+      ],
+      "basis": "Coimbatore availability unconfirmed.",
+      "body_sha256": "4271a00d9e8407d67d8f1f744c6e5e18b52695089b0e3f6a75e05b4e652a052d"
+    },
+    {
+      "company": "KnackLabs",
+      "title": "AI/ML Intern",
+      "url": "https://www.knacklabs.ai/careers/intern-550893539832",
+      "expected": "Needs review",
+      "mandatory": [
+        "Python",
+        "ML fundamentals",
+        "working RAG or agent-based system independently",
+        "LangChain/LangGraph or similar",
+        "Deployed at least one project",
+        "explain design decisions",
+        "DSA"
+      ],
+      "basis": "Deployment evidence unconfirmed.",
+      "body_sha256": "b3106860385690e0cb38fa916bdacc0106c633790558925f7c91e6e671f6874e"
+    },
+    {
+      "company": "Crizac",
+      "title": "AI Engineering Intern",
+      "url": "https://careers.crizac.ai/",
+      "expected": "Eligible",
+      "mandatory": [
+        "3 to 6 months",
+        "solid programming fundamentals",
+        "genuine interest in AI",
+        "Final-year student or recent graduate",
+        "Bangalore"
+      ],
+      "basis": "2027 engineering student, six months and Bangalore confirmed. Programming and AI work confirmed.",
+      "body_sha256": "a56f79f1b9c0427fa1062c55aabf5090edad7f3d915ea13f9ffbe034b3cb9386"
+    },
+    {
+      "company": "Taskly",
+      "title": "AI/ML Intern",
+      "url": "https://tasklyanything.ai/careers/ai-ml-intern",
+      "expected": "Needs review",
+      "mandatory": [
+        "six months",
+        "built something with Python and an LLM API",
+        "reading JSON",
+        "train and test splits",
+        "precision and recall",
+        "overfitting",
+        "Git",
+        "8:30–10:30 am Eastern window",
+        "project you can run and explain"
+      ],
+      "basis": "Eastern-time availability unconfirmed.",
+      "body_sha256": "bc3409fbe5b01d69d0ff5eeefcc4ff04e6bbefd9b1a3ce6ed1303bbe14bc8b2e"
+    },
+    {
+      "company": "TheInterviews",
+      "title": "AI Engineering Intern",
+      "url": "https://www.theinterviews.ai/careers/ai-engineering-intern-voice-agents-india",
+      "expected": "Needs review",
+      "mandatory": [
+        "12 weeks",
+        "starting November/December 2026",
+        "20–40 hours per week",
+        "evening-IST overlap",
+        "Strong Python",
+        "async/await",
+        "testable modules",
+        "built something with an LLM API",
+        "how you evaluated it",
+        "basic statistics"
+      ],
+      "basis": "Start date, evening overlap, async and statistics unconfirmed.",
+      "body_sha256": "91e32b9bb9141cbdc39d564eea39b2b0a681bf866f16dab4ab9d8611f505d260"
+    },
+    {
+      "company": "ByteHubble",
+      "title": "AI Research Intern",
+      "url": "https://www.bytehubble.ai/careers",
+      "expected": "Eligible",
+      "mandatory": [
+        "Six-month",
+        "final-year students and fresh graduates",
+        "0–1 years"
+      ],
+      "basis": "2027 student, six months and zero years confirmed.",
+      "body_sha256": "568eb3b88ee7e5878a9c2939379f5c5d307ab3a8ad926b3a73f4641bda848f00"
+    },
+    {
+      "company": "J33.AI",
+      "title": "AI Automation Intern",
+      "url": "https://j33.ai/careers/",
+      "expected": "Eligible",
+      "mandatory": [
+        "Working knowledge of Python or JavaScript/TypeScript",
+        "an LLM API or an agent framework",
+        "edge cases and failure modes"
+      ],
+      "basis": "Confirmed Python, LLM agents, systems failure modes and a substantial project.",
+      "body_sha256": "a4aca58974a927a8a35704938640f627bceee4d8b23063176d39fbc013ca90a2"
+    },
+    {
+      "company": "Carousell Group",
+      "title": "Android Engineer Intern",
+      "url": "https://jobs.smartrecruiters.com/CarousellGroup/744000155411579-android-engineer-intern-6-months?trid=7d1dcdfa-96a8-4e55-bb9c-0db211f5a9b3",
+      "expected": "Needs review",
+      "mandatory": [
+        "Android applications (Kotlin)",
+        "ship beautiful, stable and high-performance Android applications",
+        "Strong Computer Science background",
+        "Android framework",
+        "design patterns",
+        "6-month internship"
+      ],
+      "basis": "Kotlin Android delivery unconfirmed.",
+      "body_sha256": "7ae9f1d3bdee71604477fdba540696cdf1d2ec5d9baa87556f30e8736f195344"
+    },
+    {
+      "company": "Blueberry Labs Private Limited",
+      "title": "Software Engineer Intern",
+      "url": "https://jobs.smartrecruiters.com/BlueberryLabsPrivateLimited/91749878-software-engineer-intern",
+      "expected": "Ineligible",
+      "mandatory": [
+        "Final year graduates",
+        "Only Reputed Institutes like IITs,IIIT, NITs",
+        "6 months",
+        "Day shift",
+        "Hyderabad"
+      ],
+      "basis": "Confirmed institution is outside the restriction.",
+      "body_sha256": "3049ece3ba801c6c150eb11effefc7f81cb06b841ba5e1fdd9b12f0fa4d5064e"
+    }
+  ]
+}

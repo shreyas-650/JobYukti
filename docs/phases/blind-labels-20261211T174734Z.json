@@ -1,0 +1,362 @@
+{
+  "sealed_utc": "2026-12-11T17:47:34.319027+00:00",
+  "rules_sha256": {
+    "jobyukti\\matching\\actions.py": "e7926c8e098b60a9e8c19a88ea924d42587c55bb27fc8b052dbffdf15638198d",
+    "jobyukti\\matching\\criteria.py": "1d3f2e36fd999bf67a99386be79d643da6015b49c0bff82c84b9114bb9cb4128",
+    "jobyukti\\matching\\engine.py": "047b312fbec24576d4d1223b793faa1e20b34c6c007e45a95d37c31a116b7cd1",
+    "jobyukti\\matching\\experience.py": "a01d1734bcba1bdc0ff7b5d967f837db8cb9cfe343b2abb031e9f0352c61de86",
+    "jobyukti\\matching\\questions.py": "8fff18b2d2815a42a2fc2d8b1ff55033ee7d308e5847475a689771a1d75a481e",
+    "jobyukti\\matching\\__init__.py": "fa99b69fe1bb71068ac7df73690267328e86bca92ef6f1eb271d4f6066b9228c"
+  },
+  "method": "Profile-specific manual verdicts. Each phrase is an atomic gold anchor. Preferred tools, duties and general soft traits excluded. Positive-enriched, not a random prevalence estimate.",
+  "jobs": [
+    {
+      "title": "AI Engineer Intern",
+      "company": "NxtGenSec Pvt. Ltd.",
+      "url": "https://devsunite.com/jobs/nxtgensec-pvt-ltd-ai-engineer-intern-india-nov2026-097d3e",
+      "body_sha256": "1f4a6292253a5beeaf59e2dc80e079f8500cd6c1e2996850b5badc8de803790c",
+      "expected": "Eligible",
+      "mandatory": [
+        "AI",
+        "Machine Learning",
+        "LLMs",
+        "programming knowledge",
+        "AI tools",
+        "libraries",
+        "APIs",
+        "software development",
+        "problem-solving",
+        "related fields"
+      ],
+      "basis": "Confirmed AI/LLM projects, ML, prompt engineering, LangChain, Python, APIs, algorithms and related degree. Preferred Python and broad tool tags are not additional minimums."
+    },
+    {
+      "title": "Data Science Intern",
+      "company": "ThinkNovaa",
+      "url": "https://devsunite.com/jobs/thinknovaa-data-science-intern-india-dec2026-bd7f11",
+      "body_sha256": "746fdbfc92b53a8612f2625f4ed58ed62a03f9dfad1dde67846bdfd5b729cca2",
+      "expected": "Needs review",
+      "mandatory": [
+        "3 month",
+        "Statistics",
+        "Probability",
+        "Machine Learning",
+        "Python",
+        "SQL",
+        "visualization tools",
+        "remote environment"
+      ],
+      "basis": "Statistics, probability and dashboard tools unresolved."
+    },
+    {
+      "title": "Artificial Intelligence Intern",
+      "company": "ThinkNovaa Pvt. Ltd.",
+      "url": "https://devsunite.com/jobs/thinknovaa-pvt-ltd-artificial-intelligence-intern-india-dec2026-a07f9c",
+      "body_sha256": "1894a56f3a5e320551899fd431da6093cfb97db9debded9eac21972cbeb9e45d",
+      "expected": "Eligible",
+      "mandatory": [
+        "3-month",
+        "deep learning",
+        "Python programming",
+        "neural networks",
+        "NLP",
+        "remote environment"
+      ],
+      "basis": "Deep learning and TensorFlow support foundational neural-network knowledge; confirmed end-to-end ownership supports independent work. Six-month availability covers three months. No specific start date."
+    },
+    {
+      "title": "Artificial Intelligence Intern",
+      "company": "Jobs4PanIndia",
+      "url": "https://devsunite.com/jobs/jobs4panindia-artificial-intelligence-intern-india-dec2026-9859e6",
+      "body_sha256": "2d1b90395c849bc8dbe0fc88f977fbff246b0970812108e63eba00c6dd04cf26",
+      "expected": "Eligible",
+      "mandatory": [
+        "Python",
+        "Machine Learning concepts",
+        "programming knowledge",
+        "No prior professional experience",
+        "logical thinking",
+        "Duration: 3 Months"
+      ],
+      "basis": "Python, ML, zero years, analytical thinking and six-month availability cover the stated minimums."
+    },
+    {
+      "title": "Computer Vision / Machine Learning Intern",
+      "company": "Vipplav AI",
+      "url": "https://devsunite.com/jobs/vipplav-ai-computer-vision-machine-learning-intern-vishakhapatnam-dec2026-9195dd",
+      "body_sha256": "4ae7b2d346aa92e57147633a42d2e57bd2bcd961f33eecafcfc3142f7006a8f9",
+      "expected": "Needs review",
+      "mandatory": [
+        "Python",
+        "NumPy",
+        "OpenCV or PIL",
+        "PyTorch",
+        "CNN",
+        "object detection",
+        "mAP",
+        "imbalanced classes",
+        "Git",
+        "command line",
+        "testable code",
+        "on-site at AMTZ Visakhapatnam",
+        "related field",
+        "6-month"
+      ],
+      "basis": "Imaging stack and location unconfirmed."
+    },
+    {
+      "title": "Junior Software Developer - Fresher",
+      "company": "Pulse360 Viacirrus Media",
+      "url": "https://internshala.com/job/detail/fresher-junior-software-developer-job-in-greater-noida-at-pulse360-viacirrus-media1796209522",
+      "body_sha256": "d5f66765055d397c220165b778bc0723ceab2aba6c3da620cc9360dcc196a4a1",
+      "expected": "Needs review",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "Node.js",
+        "React",
+        "6 days a week"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    },
+    {
+      "title": "Software Engineer - Fresher",
+      "company": "Wo Health Private Limited",
+      "url": "https://internshala.com/job/detail/fresher-software-engineer-job-in-roorkee-at-wo-health-private-limited1795178632",
+      "body_sha256": "830a57b7396c6ef308b7b09d4df6191a06db6324b49fb2847dc1f1fc5b260bf5",
+      "expected": "Needs review",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "Cloud Computing",
+        "Coordination",
+        "Amazon Web Services (AWS)",
+        "Generative AI Tools",
+        "Vibe Coding",
+        "strong hands-on coding skills",
+        "Roorkee office 6 days a week"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    },
+    {
+      "title": "Software Developer - Fresher",
+      "company": "Deqode",
+      "url": "https://internshala.com/job/detail/fresher-software-developer-job-in-indore-at-deqode1795588436",
+      "body_sha256": "1d402be8a1e93e12c414674c2d3a567f06a6f8a57ee231a43e02daaef784c16f",
+      "expected": "Ineligible",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "Web development",
+        "2022 or earlier",
+        "up to 1 year"
+      ],
+      "basis": "Graduation cohort excludes 2027."
+    },
+    {
+      "title": "Software Developer - Fresher",
+      "company": "TSSNXT LABS PRIVATE LIMITED",
+      "url": "https://internshala.com/job/detail/fresher-software-developer-job-in-bangalore-at-tssnxt-labs-private-limited1794918029",
+      "body_sha256": "8df2e7b9d27cda96e1b48c8abcea403753633f20a7f4dc016eef2e654d5f8dbb",
+      "expected": "Needs review",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "Python",
+        "React"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    },
+    {
+      "title": "Full Stack Developer - Fresher",
+      "company": "SPHINXHIRE.AI PRIVATE LIMITED",
+      "url": "https://internshala.com/job/detail/fresher-full-stack-developer-job-in-hyderabad-at-sphinxhireai-private-limited1796825760",
+      "body_sha256": "07e3e5c4925d3e116d97137297ff13f6ec284cc0bc581325df0257d38f78ffa9",
+      "expected": "Ineligible",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "Python",
+        "MongoDB",
+        "Git",
+        "Node.js",
+        "PostgreSQL",
+        "React",
+        "APIs",
+        "2025 or 2026 pass-out",
+        "at least one project",
+        "Git basics"
+      ],
+      "basis": "Graduation cohort excludes 2027."
+    },
+    {
+      "title": "Associate Backend Developer (Work From Home) Part Time - Fresher (WFH & Part Time)",
+      "company": "Desnor Destination",
+      "url": "https://internshala.com/job/detail/fresher-remote-part-time-associate-backend-developer-work-from-home-part-time-job-at-desnor-destination1796975851",
+      "body_sha256": "c7bb0b109a4ded23307cb3ab8ba02a227568ae59f551ea133d7c45bffe71b5e4",
+      "expected": "Needs review",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "Java",
+        "PHP",
+        "MySQL",
+        "HTML",
+        "Python",
+        "MongoDB",
+        "Django",
+        "Node.js",
+        "Express.js",
+        "REST API",
+        "Backend development",
+        "Bubble.io"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    },
+    {
+      "title": "Dot Net Developer - Fresher",
+      "company": "Atharv Consulting",
+      "url": "https://internshala.com/job/detail/fresher-dot-net-developer-job-in-kolkata-at-atharv-consulting1796377463",
+      "body_sha256": "333fa611cf229d946be4381f6e8b4eece773587bb07825b026e12e8442cd3339",
+      "expected": "Needs review",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        ".NET",
+        "ASP.NET"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    },
+    {
+      "title": "Unreal Developer - Fresher",
+      "company": "KIDLOLAND KIDS & TODDLER GAMES PRIVATE LIMITED",
+      "url": "https://internshala.com/job/detail/fresher-unreal-developer-job-in-mumbai-at-kidloland-kids-toddler-games-private-limited1794917638",
+      "body_sha256": "f9822308b178ffd683c7d40e7eb03533aa37907ae445ac940d1931d61317b81a",
+      "expected": "Needs review",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "Unreal Engine"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    },
+    {
+      "title": "Full Stack Developer - Fresher (WFH & Part Time)",
+      "company": "Simpli Intern",
+      "url": "https://internshala.com/job/detail/fresher-remote-part-time-full-stack-developer-job-at-simpli-intern1794472168",
+      "body_sha256": "84dba826ee7e375191ae50fd4a722aa9f294b3926c99f0a27a104fa8a77c8a43",
+      "expected": "Needs review",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "PHP",
+        "MySQL",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Python",
+        "React"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    },
+    {
+      "title": "Web Developer - Fresher",
+      "company": "Samy Ak It Solution Private Limited",
+      "url": "https://internshala.com/job/detail/fresher-web-developer-job-in-kolkata-at-samy-ak-it-solution-private-limited1792650318",
+      "body_sha256": "defb0909fd5b9d61e3da3b8037574a2eb343cb87d85a520f7195a1f7ca32db6c",
+      "expected": "Needs review",
+      "mandatory": [
+        "are from Kolkata only",
+        "are Computer Science Engineering students",
+        "No experience required",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap",
+        "React"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    },
+    {
+      "title": "AI Web Developers - Fresher (WFH & Part Time)",
+      "company": "AarsTech",
+      "url": "https://internshala.com/job/detail/fresher-remote-part-time-ai-web-developers-job-at-aarstech1796387692",
+      "body_sha256": "db958be226a7bf69f04bcde05416d3a065e6f5ac537f8fe5dcf15ce856a3cba8",
+      "expected": "Needs review",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "Java",
+        "Python",
+        "Maharashtra State only"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    },
+    {
+      "title": "Web Developer - Fresher (WFH & Part Time)",
+      "company": "Thaiyari Global Private Limited",
+      "url": "https://internshala.com/job/detail/fresher-remote-part-time-web-developer-job-at-thaiyari-global-private-limited1796908858",
+      "body_sha256": "36b5b59a5c8f56c8c6de9e94b1276066546e9609840514b8ef95e2bb379bafa2",
+      "expected": "Needs review",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "MySQL",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    },
+    {
+      "title": "Junior Backend Developer - Fresher (WFH)",
+      "company": "Voke - AI Powered Mock Interview Platform",
+      "url": "https://internshala.com/job/detail/fresher-remote-junior-backend-developer-job-at-voke-ai-powered-mock-interview-platform1796025634",
+      "body_sha256": "6e36fcef3e4ffb23813cb91ebb8e28378c56b02d82aee6c9823ca55ab5bd3ba5",
+      "expected": "Needs review",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "MySQL",
+        "Node.js",
+        "Express.js",
+        "REST API"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    },
+    {
+      "title": "Artificial Intelligence (AI) Specialist - Fresher (WFH)",
+      "company": "Red Crystal",
+      "url": "https://internshala.com/job/detail/fresher-remote-artificial-intelligence-ai-specialist-job-at-red-crystal1794482670",
+      "body_sha256": "cabd64420a308575c624c4dad92e4d5435695ec57ac4dfe3f3448ed3a931afa1",
+      "expected": "Needs review",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "Python",
+        "HTTP",
+        "REST API",
+        "Artificial intelligence",
+        "own laptop"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    },
+    {
+      "title": "Artificial Intelligence (AI) Associate - Fresher (WFH)",
+      "company": "Pronative AI",
+      "url": "https://internshala.com/job/detail/fresher-remote-artificial-intelligence-ai-associate-job-at-pronative-ai1795941818",
+      "body_sha256": "80f45e9b5bdde5e37ec2ca678736b974004212e9f5521a45324d67952d8b7ce3",
+      "expected": "Needs review",
+      "mandatory": [
+        "are Computer Science Engineering students",
+        "No experience required",
+        "Cloud security",
+        "knowledge of GitHub"
+      ],
+      "basis": "Strict CSE student wording or a required skill, location or schedule lacks confirmation. Related-degree confirmations do not prove a CSE-only branch."
+    }
+  ]
+}

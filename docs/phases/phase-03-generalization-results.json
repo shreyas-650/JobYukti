@@ -1,0 +1,1752 @@
+{
+  "scored_utc": "2026-12-11T17:59:53.721078+00:00",
+  "labels_sha256": "15877c698fa8dddd217996a1dd06db1e87d6e58a85e897ba866b3f45d4dc9593",
+  "scoring": "Recall is recovered gold anchors / gold anchors. Precision is recovered gold anchors / (recovered gold anchors + predicted clauses without any anchor), using case-insensitive normalized substring coverage. This legacy measure mixes atomic labels and predicted clauses; unrelated text within a partially matching clause can escape penalty.",
+  "previous_replay": {
+    "metrics": {
+      "tp": 147,
+      "fp": 19,
+      "fn": 1,
+      "wrong_eligible": 0,
+      "recognized": 0,
+      "positives": 3,
+      "precision": 88.55,
+      "recall": 99.32
+    },
+    "rows": [
+      {
+        "company": "NxtGenSec Pvt. Ltd.",
+        "expected": "Eligible",
+        "actual": "Needs review",
+        "url": "https://devsunite.com/jobs/nxtgensec-pvt-ltd-ai-engineer-intern-india-nov2026-097d3e",
+        "counts": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 1
+        },
+        "matched": [
+          "AI",
+          "Machine Learning",
+          "LLMs",
+          "programming knowledge",
+          "AI tools",
+          "libraries",
+          "APIs",
+          "software development",
+          "problem-solving",
+          "related fields"
+        ],
+        "missed": [],
+        "extra": [],
+        "checker_reasons": [
+          "Confirm requirement: Basic understanding of AI, Machine Learning, and LLMs",
+          "Confirm requirement: Fundamental programming knowledge",
+          "Confirm requirement: Familiarity with AI tools, libraries, and APIs",
+          "Confirm requirement: Basic understanding of software development and problem-solving",
+          "Confirm requirement: Students pursuing or recently completing a degree in Computer Science, AI/ML, Data Science, IT, or related fields"
+        ]
+      },
+      {
+        "company": "ThinkNovaa",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://devsunite.com/jobs/thinknovaa-data-science-intern-india-dec2026-bd7f11",
+        "counts": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "3 month",
+          "Statistics",
+          "Probability",
+          "Machine Learning",
+          "Python",
+          "SQL",
+          "visualization tools",
+          "remote environment"
+        ],
+        "missed": [],
+        "extra": [],
+        "checker_reasons": [
+          "Confirm requirement: 3 month remote Data Science internship",
+          "Confirm requirement: Basic understanding of Data Science, Statistics, Probability, and Machine Learning concepts",
+          "Confirm requirement: Familiarity with Python programming and SQL",
+          "Confirm requirement: Basic understanding of data visualization tools such as Power BI or Tableau",
+          "Confirm requirement: Ability to work independently in a remote environment",
+          "Non-blocking: Interest in Predictive Analytics, Artificial Intelligence, and data-driven problem-solving",
+          "Non-blocking: Strong analytical thinking and problem-solving skills, plus good communication skills and willingness to learn"
+        ]
+      },
+      {
+        "company": "ThinkNovaa Pvt. Ltd.",
+        "expected": "Eligible",
+        "actual": "Needs review",
+        "url": "https://devsunite.com/jobs/thinknovaa-pvt-ltd-artificial-intelligence-intern-india-dec2026-a07f9c",
+        "counts": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 1
+        },
+        "matched": [
+          "3-month",
+          "deep learning",
+          "Python programming",
+          "neural networks",
+          "NLP",
+          "remote environment"
+        ],
+        "missed": [],
+        "extra": [],
+        "checker_reasons": [
+          "Confirm requirement: 3-month remote internship",
+          "Confirm requirement: Basic understanding of AI, ML, and deep learning concepts",
+          "Confirm requirement: Familiarity with Python programming",
+          "Confirm requirement: Basic understanding of neural networks and NLP",
+          "Confirm requirement: Ability to work independently in a remote environment"
+        ]
+      },
+      {
+        "company": "Jobs4PanIndia",
+        "expected": "Eligible",
+        "actual": "Needs review",
+        "url": "https://devsunite.com/jobs/jobs4panindia-artificial-intelligence-intern-india-dec2026-9859e6",
+        "counts": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 1
+        },
+        "matched": [
+          "Python",
+          "Machine Learning concepts",
+          "programming knowledge",
+          "No prior professional experience",
+          "Duration: 3 Months"
+        ],
+        "missed": [
+          "logical thinking"
+        ],
+        "extra": [],
+        "checker_reasons": [
+          "Confirm requirement: Basic understanding of Python or another programming language",
+          "Confirm requirement: Familiarity with Artificial Intelligence or Machine Learning concepts",
+          "Confirm requirement: Foundational programming knowledge and interest in AI technologies",
+          "Confirm requirement: Duration: 3 Months",
+          "Meets: No prior professional experience is required",
+          "Non-blocking: Strong logical thinking, analytical ability, and problem-solving skills"
+        ]
+      },
+      {
+        "company": "Vipplav AI",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://devsunite.com/jobs/vipplav-ai-computer-vision-machine-learning-intern-vishakhapatnam-dec2026-9195dd",
+        "counts": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "Python",
+          "NumPy",
+          "OpenCV or PIL",
+          "PyTorch",
+          "CNN",
+          "object detection",
+          "mAP",
+          "imbalanced classes",
+          "Git",
+          "command line",
+          "testable code",
+          "on-site at AMTZ Visakhapatnam",
+          "related field",
+          "6-month"
+        ],
+        "missed": [],
+        "extra": [
+          "Strong analytical problem-solving and debugging skills with an organized approach to experiments"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: Strong clean Python with hands-on experience in NumPy pandas and OpenCV or PIL",
+          "Confirm requirement: Hands-on PyTorch: trained and evaluated a CNN yourself",
+          "Confirm requirement: Working knowledge of image classification object detection YOLO or similar and data augmentation",
+          "Confirm requirement: Solid grasp of model evaluation precision recall F1 mAP and confusion matrices",
+          "Confirm requirement: Experience cleaning labeling and splitting image datasets including imbalanced classes",
+          "Confirm requirement: Comfortable with Git the command line and writing testable code",
+          "Confirm requirement: Strong analytical problem-solving and debugging skills with an organized approach to experiments",
+          "Confirm requirement: Able to work on-site at AMTZ Visakhapatnam and collaborate closely with the team",
+          "Confirm requirement: Enrolled in or completed a degree in computer science electrical computer engineering data science or a related field",
+          "Confirm requirement: 6-month on-site internship",
+          "Non-blocking: Able to explain results and their limits clearly in writing"
+        ]
+      },
+      {
+        "company": "Pulse360 Viacirrus Media",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-junior-software-developer-job-in-greater-noida-at-pulse360-viacirrus-media1796209522",
+        "counts": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "PHP",
+          "MySQL",
+          "JavaScript",
+          "Node.js",
+          "React",
+          "6 days a week"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: PHP, MySQL, JavaScript, Node.js and React",
+          "Confirm requirement: 6 days a week",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "Wo Health Private Limited",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-software-engineer-job-in-roorkee-at-wo-health-private-limited1795178632",
+        "counts": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "Cloud Computing",
+          "Coordination",
+          "Amazon Web Services (AWS)",
+          "Generative AI Tools",
+          "Vibe Coding",
+          "strong hands-on coding skills",
+          "Roorkee office 6 days a week"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: Strong hands-on coding skills",
+          "Confirm requirement: Work from our Roorkee office 6 days a week and coordinate with the team to deliver on time",
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: Cloud Computing, Coordination, Amazon Web Services (AWS), Generative AI Tools and Vibe Coding",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "Deqode",
+        "expected": "Ineligible",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-software-developer-job-in-indore-at-deqode1795588436",
+        "counts": {
+          "tp": 5,
+          "fp": 3,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "Web development",
+          "2022 or earlier",
+          "up to 1 year"
+        ],
+        "missed": [],
+        "extra": [
+          "Bachelor's degree in computer science, IT, engineering, or any relevant field",
+          "The 2023 batch and later are not eligible to apply",
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: Web development",
+          "Confirm requirement: Bachelor's degree in computer science, IT, engineering, or any relevant field",
+          "Confirm requirement: Candidates who graduated in 2022 or earlier",
+          "Confirm requirement: The 2023 batch and later are not eligible to apply",
+          "Meets: No experience required",
+          "Meets: Freshers and candidates with up to 1 year of experience can apply",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "TSSNXT LABS PRIVATE LIMITED",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-software-developer-job-in-bangalore-at-tssnxt-labs-private-limited1794918029",
+        "counts": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "Python",
+          "React"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: Python and React",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "SPHINXHIRE.AI PRIVATE LIMITED",
+        "expected": "Ineligible",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-full-stack-developer-job-in-hyderabad-at-sphinxhireai-private-limited1796825760",
+        "counts": {
+          "tp": 12,
+          "fp": 2,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "Python",
+          "MongoDB",
+          "Git",
+          "Node.js",
+          "PostgreSQL",
+          "React",
+          "APIs",
+          "2025 or 2026 pass-out",
+          "at least one project",
+          "Git basics"
+        ],
+        "missed": [],
+        "extra": [
+          "Know JavaScript well",
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: Python, MongoDB, Git, Node.js, PostgreSQL, React and APIs",
+          "Confirm requirement: Have a B.Tech, B.E., BCA or MCA (2025 or 2026 pass-out)",
+          "Confirm requirement: Know JavaScript well",
+          "Confirm requirement: Have built at least one project you can show (GitHub link or live site)",
+          "Confirm requirement: Understand Git basics",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "Desnor Destination",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-remote-part-time-associate-backend-developer-work-from-home-part-time-job-at-desnor-destination1796975851",
+        "counts": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "Java",
+          "PHP",
+          "MySQL",
+          "HTML",
+          "Python",
+          "MongoDB",
+          "Django",
+          "Node.js",
+          "Express.js",
+          "REST API",
+          "Backend development",
+          "Bubble.io"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: Java, PHP, MySQL, HTML, Python, MongoDB, Django, Node.js, Express.js, REST API, Backend development and Bubble.io",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "Atharv Consulting",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-dot-net-developer-job-in-kolkata-at-atharv-consulting1796377463",
+        "counts": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          ".NET",
+          "ASP.NET"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: NET and ASP.NET",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "KIDLOLAND KIDS & TODDLER GAMES PRIVATE LIMITED",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-unreal-developer-job-in-mumbai-at-kidloland-kids-toddler-games-private-limited1794917638",
+        "counts": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "Unreal Engine"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: Unreal Engine",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "Simpli Intern",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-remote-part-time-full-stack-developer-job-at-simpli-intern1794472168",
+        "counts": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "PHP",
+          "MySQL",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Python",
+          "React"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: PHP, MySQL, HTML, CSS, JavaScript, Python and React",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "Samy Ak It Solution Private Limited",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-web-developer-job-in-kolkata-at-samy-ak-it-solution-private-limited1792650318",
+        "counts": {
+          "tp": 8,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are from Kolkata only",
+          "are Computer Science Engineering students",
+          "No experience required",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Bootstrap",
+          "React"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are from Kolkata only",
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: HTML, CSS, JavaScript, Bootstrap and React",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "AarsTech",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-remote-part-time-ai-web-developers-job-at-aarstech1796387692",
+        "counts": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "Java",
+          "Python",
+          "Maharashtra State only"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: We are looking for Developers from Maharashtra State only",
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: Java and Python",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "Thaiyari Global Private Limited",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-remote-part-time-web-developer-job-at-thaiyari-global-private-limited1796908858",
+        "counts": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "MySQL",
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: MySQL, HTML, CSS and JavaScript",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "Voke - AI Powered Mock Interview Platform",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-remote-junior-backend-developer-job-at-voke-ai-powered-mock-interview-platform1796025634",
+        "counts": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "MySQL",
+          "Node.js",
+          "Express.js",
+          "REST API"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: MySQL, Node.js, Express.js and REST API",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "Red Crystal",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-remote-artificial-intelligence-ai-specialist-job-at-red-crystal1794482670",
+        "counts": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "Python",
+          "HTTP",
+          "REST API",
+          "Artificial intelligence",
+          "own laptop"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: Python, HTTP, REST API and Artificial intelligence",
+          "Confirm requirement: Must have your own laptop",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "Pronative AI",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://internshala.com/job/detail/fresher-remote-artificial-intelligence-ai-associate-job-at-pronative-ai1795941818",
+        "counts": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "are Computer Science Engineering students",
+          "No experience required",
+          "Cloud security",
+          "knowledge of GitHub"
+        ],
+        "missed": [],
+        "extra": [
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: are Computer Science Engineering students",
+          "Confirm requirement: Cloud security",
+          "Confirm requirement: Basic knowledge of GitHub",
+          "Meets: No experience required",
+          "Meets: Available to work full-time"
+        ]
+      }
+    ]
+  },
+  "blind": {
+    "metrics": {
+      "tp": 87,
+      "fp": 114,
+      "fn": 96,
+      "wrong_eligible": 0,
+      "recognized": 0,
+      "positives": 5,
+      "precision": 43.28,
+      "recall": 47.54
+    },
+    "rows": [
+      {
+        "company": "Michmer",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://michmer.in/careers/software-development/",
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 7,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [],
+        "missed": [
+          "College or final-year students",
+          "2 months",
+          "Solid programming fundamentals",
+          "JavaScript or Python",
+          "comfort with Git",
+          "read code you didn't write",
+          "other people actually used"
+        ],
+        "extra": [],
+        "checker_reasons": [
+          "The posting does not clearly state its mandatory requirements."
+        ]
+      },
+      {
+        "company": "GTPL",
+        "expected": "Ineligible",
+        "actual": "Ineligible",
+        "url": "https://gtplind.com/careers",
+        "counts": {
+          "tp": 3,
+          "fp": 18,
+          "fn": 4,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "6-month remote internship",
+          "Graduated in 2024 or earlier",
+          "BE / B.Tech degree"
+        ],
+        "missed": [
+          "willing to relocate to Bengaluru",
+          "full-time role based in Bengaluru",
+          "unpaid internship",
+          "Within 15 days"
+        ],
+        "extra": [
+          "Tell us about yourself and attach your resume — it takes about five minutes",
+          "What to expect",
+          "Hands-on work with GTPL engineering teams",
+          "Full-time Software Engineer offer based on performance",
+          "Your details",
+          "Full name",
+          "Email",
+          "Phone number",
+          "Current city (optional)",
+          "Education",
+          "Degree",
+          "Select degreeBEB.Tech",
+          "Branch",
+          "Select branchCSEECEEEEIS",
+          "College / University",
+          "Year of graduation",
+          "Select year2024202320222021202020192018201720162015",
+          "FresherLess than 1 year1–2 yearsMore than 2 years"
+        ],
+        "checker_reasons": [
+          "Does not meet: FresherLess than 1 year1–2 yearsMore than 2 years",
+          "Confirm requirement: Tell us about yourself and attach your resume — it takes about five minutes",
+          "Confirm requirement: Graduated in 2024 or earlier",
+          "Confirm requirement: BE / B.Tech degree",
+          "Confirm requirement: What to expect",
+          "Confirm requirement: 6-month remote internship (unpaid)",
+          "Confirm requirement: Hands-on work with GTPL engineering teams",
+          "Confirm requirement: Full-time Software Engineer offer based on performance",
+          "Confirm requirement: Your details",
+          "Confirm requirement: Full name",
+          "Confirm requirement: Email",
+          "Confirm requirement: Phone number",
+          "Confirm requirement: Current city (optional)",
+          "Confirm requirement: Education",
+          "Confirm requirement: Degree",
+          "Confirm requirement: Select degreeBEB.Tech",
+          "Confirm requirement: Branch",
+          "Confirm requirement: Select branchCSEECEEEEIS",
+          "Confirm requirement: College / University",
+          "Confirm requirement: Year of graduation",
+          "Confirm requirement: Select year2024202320222021202020192018201720162015"
+        ]
+      },
+      {
+        "company": "Lunetron Web Services",
+        "expected": "Eligible",
+        "actual": "Needs review",
+        "url": "https://www.lunetron.com/careers",
+        "counts": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 5,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 1
+        },
+        "matched": [],
+        "missed": [
+          "Students / Freshers",
+          "JavaScript",
+          "React",
+          "Node.js",
+          "Git"
+        ],
+        "extra": [
+          "Work on real-world web applications, collaborate with experienced developers, and gain hands-on experience in frontend, backend, and modern development workflows"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: Work on real-world web applications, collaborate with experienced developers, and gain hands-on experience in frontend, backend, and modern development workflows"
+        ]
+      },
+      {
+        "company": "Thuyonx",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://www.thuyonx.in/internship-backend-developer",
+        "counts": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 2,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "undergraduate engineering",
+          "JavaScript or TypeScript",
+          "basic Node.js",
+          "basic SQL",
+          "databases, tables",
+          "REST APIs",
+          "Comfort with Git"
+        ],
+        "missed": [
+          "8 months",
+          "20 hrs/week"
+        ],
+        "extra": [],
+        "checker_reasons": [
+          "Confirm requirement: Currently studying for an undergraduate engineering, CS or IT degree",
+          "Confirm requirement: Working knowledge of JavaScript or TypeScript and basic Node.js",
+          "Confirm requirement: Understanding of databases, tables and basic SQL",
+          "Confirm requirement: Familiarity with how REST APIs work",
+          "Confirm requirement: Comfort with Git and a careful approach to details"
+        ]
+      },
+      {
+        "company": "Kwiko",
+        "expected": "Eligible",
+        "actual": "Needs review",
+        "url": "https://www.kwiko.org/internships",
+        "counts": {
+          "tp": 1,
+          "fp": 20,
+          "fn": 1,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 1
+        },
+        "matched": [
+          "College students and recent graduates"
+        ],
+        "missed": [
+          "Strong fundamentals"
+        ],
+        "extra": [
+          "Departments",
+          "Software Engineering",
+          "AI / ML / Data",
+          "Product & Design",
+          "Marketing & Content",
+          "People & Growth",
+          "Duration",
+          "Flexible internship durations",
+          "Hybrid / remote options",
+          "Mentorship throughout",
+          "Perks & Learning",
+          "Stipend",
+          "Production project ownership",
+          "Certificate & letter of recommendation",
+          "Potential full-time conversion",
+          "Internship openings",
+          "Full-time roles are open to freshers",
+          "InternshipAI",
+          "AI Engineer",
+          "Bangalore / Remote"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: College students and recent graduates",
+          "Confirm requirement: Departments",
+          "Confirm requirement: Software Engineering",
+          "Confirm requirement: AI / ML / Data",
+          "Confirm requirement: Product & Design",
+          "Confirm requirement: Marketing & Content",
+          "Confirm requirement: People & Growth",
+          "Confirm requirement: Duration",
+          "Confirm requirement: Flexible internship durations",
+          "Confirm requirement: Hybrid / remote options",
+          "Confirm requirement: Mentorship throughout",
+          "Confirm requirement: Perks & Learning",
+          "Confirm requirement: Stipend",
+          "Confirm requirement: Production project ownership",
+          "Confirm requirement: Certificate & letter of recommendation",
+          "Confirm requirement: Potential full-time conversion",
+          "Confirm requirement: Internship openings",
+          "Confirm requirement: Full-time roles are open to freshers",
+          "Confirm requirement: Internships are for college students and recent graduates",
+          "Confirm requirement: InternshipAI",
+          "Confirm requirement: AI Engineer",
+          "Confirm requirement: Bangalore / Remote",
+          "Non-blocking: Strong fundamentals and curiosity",
+          "Non-blocking: Ownership mindset and willingness to learn"
+        ]
+      },
+      {
+        "company": "Tanishq IT Services",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://www.tanishqitservices.com/careers",
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [],
+        "missed": [
+          "Students & freshers",
+          "JavaScript or Python",
+          "HTML",
+          "CSS",
+          "Basics of databases",
+          "laptop or computer",
+          "reliable internet connection",
+          "availability during agreed working hours"
+        ],
+        "extra": [],
+        "checker_reasons": [
+          "The posting does not clearly state its mandatory requirements."
+        ]
+      },
+      {
+        "company": "Enteropia",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://enteropia.com/careers/frontend-developer-intern",
+        "counts": {
+          "tp": 6,
+          "fp": 18,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "responsive web design",
+          "Git and GitHub",
+          "REST APIs"
+        ],
+        "missed": [],
+        "extra": [
+          "Strong willingness to learn and improve technical skills",
+          "Students, recent graduates, or aspiring frontend developers are encouraged to apply",
+          "Candidates should have personal projects or academic projects to showcase, if available",
+          "What Enteropia Offers",
+          "High ownership and autonomy — work directly on production architectures from day one",
+          "Direct 1-on-1 mentorship and close collaboration with founders and senior engineers",
+          "Flexible hybrid work environment with flexible hours",
+          "Hands-on experience building real-world enterprise software, cloud systems, and AI pipelines",
+          "Fast-paced startup meritocracy — your influence and career trajectory grow with your impact",
+          "Position Overview",
+          "DepartmentSoftware Engineering",
+          "Employment TypeInternship",
+          "Work ModeRemote",
+          "LocationBengaluru, India",
+          "ExperienceFresher",
+          "SalaryUnpaid",
+          "Vacancies3 Open seats",
+          "Apply Now"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: Basic knowledge of HTML, CSS, and JavaScript",
+          "Confirm requirement: Understanding of responsive web design",
+          "Confirm requirement: Understanding of Git and GitHub",
+          "Confirm requirement: Basic understanding of REST APIs",
+          "Confirm requirement: Strong willingness to learn and improve technical skills",
+          "Confirm requirement: Students, recent graduates, or aspiring frontend developers are encouraged to apply",
+          "Confirm requirement: Candidates should have personal projects or academic projects to showcase, if available",
+          "Confirm requirement: What Enteropia Offers",
+          "Confirm requirement: High ownership and autonomy — work directly on production architectures from day one",
+          "Confirm requirement: Direct 1-on-1 mentorship and close collaboration with founders and senior engineers",
+          "Confirm requirement: Flexible hybrid work environment with flexible hours",
+          "Confirm requirement: Hands-on experience building real-world enterprise software, cloud systems, and AI pipelines",
+          "Confirm requirement: Fast-paced startup meritocracy — your influence and career trajectory grow with your impact",
+          "Confirm requirement: Position Overview",
+          "Confirm requirement: DepartmentSoftware Engineering",
+          "Confirm requirement: Employment TypeInternship",
+          "Confirm requirement: Work ModeRemote",
+          "Confirm requirement: LocationBengaluru, India",
+          "Confirm requirement: ExperienceFresher",
+          "Confirm requirement: SalaryUnpaid",
+          "Confirm requirement: Vacancies3 Open seats",
+          "Confirm requirement: Apply Now",
+          "Non-blocking: Good problem-solving and communication skills"
+        ]
+      },
+      {
+        "company": "Akshora AI Labs",
+        "expected": "Needs review",
+        "actual": "Ineligible",
+        "url": "https://akshoraailabs.com/careers/internships/frontend-development-intern",
+        "counts": {
+          "tp": 7,
+          "fp": 15,
+          "fn": 1,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "3 Months / 6 Months",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Git",
+          "Students / Freshers",
+          "write basic code"
+        ],
+        "missed": [
+          "React.js"
+        ],
+        "extra": [
+          "Students pursuing B.Tech, BCA, MCA, or career switchers with relevant technical skills",
+          "Frontend Development Intern Internship FAQs",
+          "How does mentorship work during the Frontend Development Intern internship",
+          "Interns pair directly with senior full-stack and AI engineers at our Sector 62, Noida engineering studio on real 7–14 day production sprint deliverables",
+          "Every pull request receives structured code review focused on TypeScript/Python quality, automated tests, and deployment hygiene",
+          "What is the stipend, work mode, and duration for Frontend Development Intern",
+          "Does this internship lead to a full-time engineering role at Akshora AI Labs",
+          "Yes",
+          "High-performing interns who consistently ship clean pull requests across sprints are evaluated for pre-placement offers (PPO) into Associate Software Developer and Software Engineer tracks",
+          "Do interns receive verifiable completion credentials for university industrial training",
+          "Upon completing sprint milestones, interns receive an official experience record and a unique verification ID valid on akshoraailabs.com/verify for university placement cells and background checks",
+          "Explore Other Roles",
+          "Not the right fit",
+          "View our other open positions or check back later",
+          "View All Careers"
+        ],
+        "checker_reasons": [
+          "Does not meet: Join our engineering team for a 3 Months / 6 Months internship and gain real-world experience working on production applications",
+          "Confirm requirement: Students / Freshers (no prior full-time experience required)",
+          "Confirm requirement: Students pursuing B.Tech, BCA, MCA, or career switchers with relevant technical skills",
+          "Confirm requirement: Demonstrated ability to write basic code is required",
+          "Confirm requirement: Frontend Development Intern Internship FAQs",
+          "Confirm requirement: How does mentorship work during the Frontend Development Intern internship",
+          "Confirm requirement: Interns pair directly with senior full-stack and AI engineers at our Sector 62, Noida engineering studio on real 7–14 day production sprint deliverables",
+          "Confirm requirement: Every pull request receives structured code review focused on TypeScript/Python quality, automated tests, and deployment hygiene",
+          "Confirm requirement: What is the stipend, work mode, and duration for Frontend Development Intern",
+          "Confirm requirement: This role runs for 3 Months / 6 Months in Remote / On-site (Noida) mode, with a monthly stipend range of ₹8,000 to ₹15,000 depending on evaluation outcomes and technical readiness",
+          "Confirm requirement: Does this internship lead to a full-time engineering role at Akshora AI Labs",
+          "Confirm requirement: Yes",
+          "Confirm requirement: High-performing interns who consistently ship clean pull requests across sprints are evaluated for pre-placement offers (PPO) into Associate Software Developer and Software Engineer tracks",
+          "Confirm requirement: What portfolio or GitHub projects strengthen a Frontend Development Intern application",
+          "Confirm requirement: We prioritize working repositories demonstrating HTML, CSS, JavaScript, clean README setup instructions, environment variable safety, and genuine problem-solving over generic tutorial clones",
+          "Confirm requirement: Do interns receive verifiable completion credentials for university industrial training",
+          "Confirm requirement: Upon completing sprint milestones, interns receive an official experience record and a unique verification ID valid on akshoraailabs.com/verify for university placement cells and background checks",
+          "Confirm requirement: Explore Other Roles",
+          "Confirm requirement: Not the right fit",
+          "Confirm requirement: View our other open positions or check back later",
+          "Confirm requirement: View All Careers"
+        ]
+      },
+      {
+        "company": "Circuvent",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://career.circuvent.com/jobs/frontend-ui-intern-btech-cse-it-3rd-final-year?company=circuvent.com",
+        "counts": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 12,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "full-time internship"
+        ],
+        "missed": [
+          "3rd or final year",
+          "at least one web UI project",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "able to learn React quickly",
+          "Git for version control",
+          "written and spoken English",
+          "3–6 month",
+          "reliable internet connection",
+          "quiet place for video calls",
+          "overlap with IST working hours"
+        ],
+        "extra": [
+          "Common backgrounds: Engineering, Internship, 0 years",
+          "You have built at least one web interface yourself — a course project, a hackathon, a personal site or an open-source contribution — and you can walk us through how you structured it"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: / MCA (CSE, IT, ECE or related), or you have recently graduated and are available for a full-time internship",
+          "Confirm requirement: You have built at least one web interface yourself — a course project, a hackathon, a personal site or an open-source contribution — and you can walk us through how you structured it",
+          "Meets: Common backgrounds: Engineering, Internship, 0 years"
+        ]
+      },
+      {
+        "company": "LivingAI Solutions",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://livingai.in/careers/",
+        "counts": {
+          "tp": 5,
+          "fp": 9,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "On-site",
+          "Basic proficiency in Python",
+          "linear algebra",
+          "core machine learning concepts",
+          "Evidence of independent exploration"
+        ],
+        "missed": [],
+        "extra": [
+          "How to apply",
+          "Send your resume and a link to your GitHub/portfolio to careers@livingai.in",
+          "Email subject: Applying for Applied AI Intern — [Your Full Name]",
+          "TeamEngineering",
+          "LocationBengaluru",
+          "TypeInternship",
+          "CompensationStipend + Hardware",
+          "Apply Now",
+          "Available for onsite work in Bengaluru, India"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: Basic proficiency in Python and active curiosity about Generative AI and its applications",
+          "Confirm requirement: Foundational understanding of linear algebra and core machine learning concepts",
+          "Confirm requirement: Evidence of independent exploration — a project, paper summary, or an experiment you ran on your own",
+          "Confirm requirement: How to apply",
+          "Confirm requirement: Send your resume and a link to your GitHub/portfolio to careers@livingai.in",
+          "Confirm requirement: Email subject: Applying for Applied AI Intern — [Your Full Name]",
+          "Confirm requirement: TeamEngineering",
+          "Confirm requirement: LocationBengaluru",
+          "Confirm requirement: Work ModeOn-site",
+          "Confirm requirement: TypeInternship",
+          "Confirm requirement: CompensationStipend + Hardware",
+          "Confirm requirement: Apply Now",
+          "Confirm requirement: Available for onsite work in Bengaluru, India",
+          "Non-blocking: An obsessive curiosity about how AI models actually work, and the patience to run experiments until you find out"
+        ]
+      },
+      {
+        "company": "Zero2AI",
+        "expected": "Ineligible",
+        "actual": "Needs review",
+        "url": "https://www.zero2ai.in/home/Carier",
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [],
+        "missed": [
+          "B.Tech Computer Science graduates"
+        ],
+        "extra": [],
+        "checker_reasons": [
+          "The posting does not clearly state its mandatory requirements."
+        ]
+      },
+      {
+        "company": "Skcript",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://www.skcript.com/careers/ai-engineering-intern",
+        "counts": {
+          "tp": 6,
+          "fp": 4,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "student or a recent graduate",
+          "Chennai office at least three days a week",
+          "have built something real",
+          "can show it and explain the tradeoffs",
+          "comfortable writing code",
+          "use AI tools"
+        ],
+        "missed": [],
+        "extra": [
+          "You'll work from our office at least three days a week",
+          "A project, a tool, a bot, a small product",
+          "You write clearly",
+          "You can explain what a system does, what broke, and what you changed"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: You'll work from our office at least three days a week",
+          "Confirm requirement: You have built something real",
+          "Confirm requirement: A project, a tool, a bot, a small product",
+          "Confirm requirement: You can show it and explain the tradeoffs",
+          "Confirm requirement: You are comfortable writing code, and you use AI tools to move faster without accepting sloppy output",
+          "Confirm requirement: You write clearly",
+          "Confirm requirement: You can explain what a system does, what broke, and what you changed",
+          "Confirm requirement: You are a student or a recent graduate",
+          "Confirm requirement: You are willing to work from our Chennai office at least three days a week"
+        ]
+      },
+      {
+        "company": "Inspired Infotech",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://inspiredinfotech.com/jobs/ai-ml-intern-hyderabad.html",
+        "counts": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "Final-year student or recent graduate",
+          "Solid Python fundamentals",
+          "core ML concepts",
+          "pandas",
+          "scikit-learn"
+        ],
+        "missed": [
+          "legally eligible to work in India"
+        ],
+        "extra": [],
+        "checker_reasons": [
+          "Confirm requirement: Final-year student or recent graduate in Computer Science, Data Science, Mathematics or related field",
+          "Confirm requirement: Solid Python fundamentals",
+          "Confirm requirement: Understanding of core ML concepts (supervised learning, overfitting, evaluation metrics)",
+          "Confirm requirement: Familiarity with pandas and scikit-learn",
+          "Non-blocking: Curiosity and clear communication"
+        ]
+      },
+      {
+        "company": "Orciztech",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://orciztech.com/careers/",
+        "counts": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 6,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [],
+        "missed": [
+          "3 months",
+          "On-site / Hybrid",
+          "Students and recent graduates",
+          "Node.js or Python",
+          "REST APIs",
+          "SQL"
+        ],
+        "extra": [
+          "Available for hybrid work in Coimbatore, India"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: Available for hybrid work in Coimbatore, India"
+        ]
+      },
+      {
+        "company": "DeepCognix AI Labs",
+        "expected": "Eligible",
+        "actual": "Needs review",
+        "url": "https://deepcognix.com/internships",
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 1
+        },
+        "matched": [],
+        "missed": [
+          "3-6 months",
+          "Strong Python",
+          "ML fundamentals"
+        ],
+        "extra": [],
+        "checker_reasons": [
+          "The posting does not clearly state its mandatory requirements."
+        ]
+      },
+      {
+        "company": "NextGen Forge Technologies",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://www.nextgenforgetechnologies.com/careers",
+        "counts": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 10,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [],
+        "missed": [
+          "Python",
+          "NumPy",
+          "Pandas",
+          "Statistics",
+          "Probability Fundamentals",
+          "Matplotlib",
+          "Seaborn",
+          "SQL",
+          "Machine Learning",
+          "Scikit-learn"
+        ],
+        "extra": [],
+        "checker_reasons": [
+          "The posting does not clearly state its mandatory requirements."
+        ]
+      },
+      {
+        "company": "KubeNine",
+        "expected": "Ineligible",
+        "actual": "Needs review",
+        "url": "https://careers.kubenine.com/jobs/apply/63680408344561819764/",
+        "counts": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "Computer Science graduate",
+          "2024 to 2026 batch",
+          "strong academic background",
+          "Hands-on experience with Python",
+          "Langchain",
+          "LangGraph",
+          "LangSmith",
+          "Docker",
+          "Kubernetes"
+        ],
+        "missed": [
+          "3 to 6 months",
+          "40 hours per week"
+        ],
+        "extra": [],
+        "checker_reasons": [
+          "Confirm requirement: Please apply only if you are a Computer Science graduate from the 2024 to 2026 batch",
+          "Confirm requirement: A strong academic background in Computer Science",
+          "Confirm requirement: Hands-on experience with Python",
+          "Confirm requirement: Familiarity with Langchain, LangGraph, and LangSmith",
+          "Confirm requirement: Basic understanding of Docker and Kubernetes",
+          "Non-blocking: Excellent problem-solving and communication skills"
+        ]
+      },
+      {
+        "company": "Anaxee Digital Runners",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://anaxee.com/careers/jobs/agentic-ai-engineer-intern/",
+        "counts": {
+          "tp": 7,
+          "fp": 5,
+          "fn": 2,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "3rd-year or final-year",
+          "travel 2-3 times",
+          "at least one AI agent or automation that runs on its own",
+          "Python or JavaScript/TypeScript",
+          "use AI coding tools every day",
+          "Indore is home base",
+          "Full-time"
+        ],
+        "missed": [
+          "100% in-office",
+          "3, 6 or 12 months"
+        ],
+        "extra": [
+          "Tutorials don't count",
+          "A chat window on top of ChatGPT doesn't count",
+          "This is for you if watching something you built run by itself gives you a kick",
+          "It's not for you if you want a fixed syllabus, or your best project is still a slide",
+          "Available for onsite work in Indore, India"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: 3rd-year or final-year B.E./B.Tech/MCA/M.Tech student, or graduated in the last year",
+          "Confirm requirement: Open to travel 2-3 times in a month for field visits",
+          "Confirm requirement: You've built at least one AI agent or automation that runs on its own, even if the only user is you",
+          "Confirm requirement: Tutorials don't count",
+          "Confirm requirement: A chat window on top of ChatGPT doesn't count",
+          "Confirm requirement: You write Python or JavaScript/TypeScript, and an API doc doesn't scare you",
+          "Confirm requirement: You use AI coding tools every day and know exactly where they lie to you",
+          "Confirm requirement: Indore is home base: your family lives here, you studied here, or you're moving here for good",
+          "Confirm requirement: This is for you if watching something you built run by itself gives you a kick",
+          "Confirm requirement: It's not for you if you want a fixed syllabus, or your best project is still a slide",
+          "Confirm requirement: Available for onsite work in Indore, India",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "Vishwonix",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://www.vishwonix.com/careers/ai-ml-intern",
+        "counts": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 0,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "Jaipur / Hybrid",
+          "0–1 years",
+          "degree in Computer Science",
+          "Python programming fundamentals",
+          "machine learning concepts and algorithms",
+          "NumPy",
+          "Pandas",
+          "data preprocessing",
+          "model training, validation, and evaluation"
+        ],
+        "missed": [],
+        "extra": [
+          "Available for hybrid work in Jaipur, India"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: Artificial Intelligence & Machine Learning · Jaipur / Hybrid · Internship · 0–1 yearsJoin Vishwonix as an AI/ML Intern and gain hands-on experience building practical machine learning and AI solutions for real-world applications",
+          "Confirm requirement: Currently pursuing or recently completed a degree in Computer Science, Artificial Intelligence, Data Science, or a related field",
+          "Confirm requirement: Good understanding of Python programming fundamentals",
+          "Confirm requirement: Basic understanding of machine learning concepts and algorithms",
+          "Confirm requirement: Familiarity with NumPy, Pandas, and data preprocessing",
+          "Confirm requirement: Basic understanding of model training, validation, and evaluation",
+          "Confirm requirement: Available for hybrid work in Jaipur, India",
+          "Non-blocking: Good problem-solving and analytical skills",
+          "Non-blocking: Ability to work collaboratively in a development environment"
+        ]
+      },
+      {
+        "company": "Involynk",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://careers.involynk.com/careers/job/1b35b049-cf36-433e-b086-19ecbd1a108d",
+        "counts": {
+          "tp": 6,
+          "fp": 5,
+          "fn": 19,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "3–6 Months",
+          "Full-Time",
+          "Git",
+          "equivalent degree",
+          "computer science fundamentals",
+          "Demonstrated coding skills"
+        ],
+        "missed": [
+          "programming fundamentals",
+          "Data Structures & Algorithms",
+          "Object-Oriented Programming",
+          "at least one programming language",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "modern frameworks",
+          "backend development",
+          "REST APIs",
+          "authentication concepts",
+          "API integration",
+          "relational databases",
+          "software development workflows",
+          "clean code principles",
+          "design patterns",
+          "debugging",
+          "Artificial Intelligence",
+          "Large Language Models"
+        ],
+        "extra": [
+          "Pre-Placement Offer (PPO): Available for exceptional performers",
+          "Recently completed or Pursuing a B.E./B.Tech, MCA, M.Tech, BCA, B.Sc",
+          "(Computer Science/IT), M.Sc",
+          "Pre-final year, final year students, and fresh graduates are encouraged to apply",
+          "Passion for building software products and a strong willingness to learn modern technologies"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: Duration: 3–6 Months",
+          "Confirm requirement: Pre-Placement Offer (PPO): Available for exceptional performers",
+          "Confirm requirement: Recently completed or Pursuing a B.E./B.Tech, MCA, M.Tech, BCA, B.Sc",
+          "Confirm requirement: (Computer Science/IT), M.Sc",
+          "Confirm requirement: (Computer Science/IT), or an equivalent degree",
+          "Confirm requirement: Pre-final year, final year students, and fresh graduates are encouraged to apply",
+          "Confirm requirement: Strong foundation in computer science fundamentals and software engineering concepts",
+          "Confirm requirement: Demonstrated coding skills through academic projects, personal projects, internships, hackathons, or open-source contributions",
+          "Confirm requirement: Passion for building software products and a strong willingness to learn modern technologies",
+          "Confirm requirement: Candidates with an active GitHub profile or technical portfolio will be given preference",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "GOBT",
+        "expected": "Eligible",
+        "actual": "Needs review",
+        "url": "https://gobt.in/careers",
+        "counts": {
+          "tp": 2,
+          "fp": 4,
+          "fn": 1,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 1
+        },
+        "matched": [
+          "final-year and pre-final-year students",
+          "B.Tech / B.E."
+        ],
+        "missed": [
+          "6 months"
+        ],
+        "extra": [
+          "Certificate: an internship certificate on completion, verifiable at gobt.in/certificates",
+          "How to apply",
+          "Use the application form on this page: your details, college and year, project links and your resume as a PDF",
+          "Apply now↓"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: final-year and pre-final-year students (B.Tech / B.E., BCA / MCA, B.Sc / M.Sc or similar)",
+          "Confirm requirement: Certificate: an internship certificate on completion, verifiable at gobt.in/certificates",
+          "Confirm requirement: How to apply",
+          "Confirm requirement: Use the application form on this page: your details, college and year, project links and your resume as a PDF",
+          "Confirm requirement: Apply now↓"
+        ]
+      },
+      {
+        "company": "TOMIA (MACH Clearing Solutions India)",
+        "expected": "Ineligible",
+        "actual": "Needs review",
+        "url": "https://luminegrp.wd3.myworkdayjobs.com/en-US/TOMIA/job/Remote-Bengaluru-India/Software-Engineer-Intern_JR108244",
+        "counts": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 3,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "WFO"
+        ],
+        "missed": [
+          "Degree in computer science",
+          "programming fundamentals",
+          "object-oriented design knowledge"
+        ],
+        "extra": [
+          "Available for onsite work in Bangalore, India"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: Job Description Job Title Software Engineer Intern Department R&D Position Type Internship Job Location Bangalore Shift Timings Regular Work Mode WFO Industry Type Software Development Travel Required No Why Us",
+          "Confirm requirement: Available for onsite work in Bangalore, India"
+        ]
+      },
+      {
+        "company": "Tecell",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://careers.tecell.in/jobs/01a1ff0a-21e8-7e75-bb78-e17358385b66",
+        "counts": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [
+          "or studying towards it",
+          "React, Node.js or Python",
+          "projects shown in the CV (with repository links)"
+        ],
+        "missed": [
+          "minimum 3 months"
+        ],
+        "extra": [],
+        "checker_reasons": [
+          "Confirm requirement: Bachelor's degree in Computer Science, Software Engineering or a related area (or studying towards it)",
+          "Confirm requirement: Knowledge of React, Node.js or Python",
+          "Confirm requirement: Previous internships, hackathons or projects shown in the CV (with repository links)",
+          "Non-blocking: Strong problem-solving and analytical skills",
+          "Non-blocking: Good communication and presentation skills"
+        ]
+      },
+      {
+        "company": "Lanmea",
+        "expected": "Eligible",
+        "actual": "Needs review",
+        "url": "https://www.lanmea.com/careers/ai-software-engineering-intern",
+        "counts": {
+          "tp": 9,
+          "fp": 6,
+          "fn": 1,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 1
+        },
+        "matched": [
+          "Full-time availability",
+          "final year of",
+          "modern web frameworks",
+          "front-end and back-end",
+          "Hands-on fluency with AI tools",
+          "experience building with LLMs",
+          "analytics or cloud infrastructure",
+          "has built something of their own",
+          "interest in finance, private markets, tech or B2B advisory"
+        ],
+        "missed": [
+          "2-4 months"
+        ],
+        "extra": [
+          "We care more about what you've built than the exact discipline",
+          "How to Apply",
+          "If you're excited about building the technology, data and AI that power a value-creation and investment platform, we'd love to hear from you",
+          "Please send your one-page CV, your LinkedIn or GitHub, and a short note (or links) on something you've built yourself",
+          "Send your application to internship@lanmea.com",
+          "Available to work full-time"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: Full-time availability required",
+          "Confirm requirement: Currently in your final year of, or recently completed, a degree in Computer Science, Engineering, Data Science, or a related field",
+          "Confirm requirement: We care more about what you've built than the exact discipline",
+          "Confirm requirement: Comfortable with modern web frameworks, front-end and back-end, and eager to work across the stack",
+          "Confirm requirement: Hands-on fluency with AI tools, and experience building with LLMs, RAG, agents, workflow automation, vector databases or open-source AI tooling",
+          "Confirm requirement: Exposure to data platforms, analytics or cloud infrastructure",
+          "Confirm requirement: A self-starter who has built something of their own, a project, app, tool or side build, and goes deeper than asked",
+          "Confirm requirement: Genuine interest in finance, private markets, tech or B2B advisory",
+          "Confirm requirement: How to Apply",
+          "Confirm requirement: If you're excited about building the technology, data and AI that power a value-creation and investment platform, we'd love to hear from you",
+          "Confirm requirement: Please send your one-page CV, your LinkedIn or GitHub, and a short note (or links) on something you've built yourself",
+          "Confirm requirement: Send your application to internship@lanmea.com",
+          "Non-blocking: A strong problem-solving instinct aimed at real-world business challenges",
+          "Meets: Available to work full-time"
+        ]
+      },
+      {
+        "company": "Vestval",
+        "expected": "Needs review",
+        "actual": "Needs review",
+        "url": "https://www.vestval.com/careers/python-developer-intern",
+        "counts": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 6,
+          "wrong_eligible": 0,
+          "recognized": 0,
+          "positives": 0
+        },
+        "matched": [],
+        "missed": [
+          "Solid Python fundamentals",
+          "Familiarity with FastAPI / Flask / Django",
+          "Basic SQL",
+          "comfort with Git",
+          "Students or recent graduates",
+          "built something real in Python"
+        ],
+        "extra": [
+          "You ship side projects that other people actually use",
+          "You read source code, not just blog posts",
+          "You can explain a system you built end-to-end without hand-waving",
+          "You'd rather ask a clarifying question than guess and rework"
+        ],
+        "checker_reasons": [
+          "Confirm requirement: You ship side projects that other people actually use",
+          "Confirm requirement: You read source code, not just blog posts",
+          "Confirm requirement: You can explain a system you built end-to-end without hand-waving",
+          "Confirm requirement: You'd rather ask a clarifying question than guess and rework"
+        ]
+      }
+    ]
+  }
+}

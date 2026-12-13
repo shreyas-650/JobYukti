@@ -1,0 +1,530 @@
+{
+  "scored_utc": "2026-12-11T18:25:52.006533+00:00",
+  "labels_sha256": "15877c698fa8dddd217996a1dd06db1e87d6e58a85e897ba866b3f45d4dc9593",
+  "profile_sha256": "7ace054fb071c79653fc003912737cbef0750394eed1c344824f52b499e5b949",
+  "model": "llama3.2:latest",
+  "api_cost_usd": 0,
+  "rows": [
+    {
+      "company": "Michmer",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 7,
+      "fp": 0,
+      "warning": "Review the posting: 24 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 24 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "GTPL",
+      "actual": "Needs review",
+      "expected": "Ineligible",
+      "tp": 3,
+      "fn": 4,
+      "fp": 4,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Graduated in 2024 or earlier",
+        "Confirm requirement: BE / B.Tech degree",
+        "Confirm requirement: CSE, ECE, EEE or IS preferred",
+        "Confirm requirement: 6-month remote internship (unpaid)",
+        "Confirm requirement: Hands-on work with GTPL engineering teams",
+        "Confirm requirement: Full-time Software Engineer offer based on performance",
+        "Confirm requirement: Upload your resumePDF, DOC or DOCX \u00b7 up to 2 MB"
+      ],
+      "clauses": [
+        "Graduated in 2024 or earlier",
+        "BE / B.Tech degree",
+        "CSE, ECE, EEE or IS preferred",
+        "6-month remote internship (unpaid)",
+        "Hands-on work with GTPL engineering teams",
+        "Full-time Software Engineer offer based on performance",
+        "Upload your resumePDF, DOC or DOCX \u00b7 up to 2 MB"
+      ]
+    },
+    {
+      "company": "Lunetron Web Services",
+      "actual": "Needs review",
+      "expected": "Eligible",
+      "tp": 0,
+      "fn": 5,
+      "fp": 1,
+      "warning": "Review the posting: 11 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 11 model items failed evidence validation.",
+        "Confirm requirement: A certificate and letter of recommendation will be provided based on performance"
+      ],
+      "clauses": [
+        "A certificate and letter of recommendation will be provided based on performance"
+      ]
+    },
+    {
+      "company": "Thuyonx",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 9,
+      "fp": 0,
+      "warning": "Review the posting: 18 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 18 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "Kwiko",
+      "actual": "Needs review",
+      "expected": "Eligible",
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "warning": "Review the posting: 10 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 10 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "Tanishq IT Services",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 5,
+      "fn": 3,
+      "fp": 0,
+      "warning": "Review the posting: 2 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 2 model items failed evidence validation.",
+        "Confirm requirement: Laptop or computer",
+        "Confirm requirement: JavaScript or Python",
+        "Confirm requirement: HTML & CSS",
+        "Confirm requirement: Basics of databases"
+      ],
+      "clauses": [
+        "Laptop or computer",
+        "JavaScript or Python",
+        "HTML & CSS",
+        "Basics of databases"
+      ]
+    },
+    {
+      "company": "Enteropia",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 6,
+      "fn": 0,
+      "fp": 2,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Basic knowledge of HTML, CSS, and JavaScript",
+        "Confirm requirement: Understanding of responsive web design",
+        "Confirm requirement: Understanding of Git and GitHub",
+        "Confirm requirement: Basic understanding of REST APIs",
+        "Confirm requirement: Strong willingness to learn and improve technical skills",
+        "Confirm requirement: Students, recent graduates, or aspiring frontend developers",
+        "Non-blocking: Good problem-solving and communication skills",
+        "Non-blocking: Ability to work independently and collaboratively"
+      ],
+      "clauses": [
+        "Basic knowledge of HTML, CSS, and JavaScript",
+        "Understanding of responsive web design",
+        "Understanding of Git and GitHub",
+        "Basic understanding of REST APIs",
+        "Strong willingness to learn and improve technical skills",
+        "Students, recent graduates, or aspiring frontend developers"
+      ]
+    },
+    {
+      "company": "Akshora AI Labs",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 7,
+      "fn": 1,
+      "fp": 15,
+      "warning": "Model extraction needs review. Using fallback: Incomplete model response",
+      "reasons": [
+        "Model extraction needs review. Using fallback: Incomplete model response",
+        "Confirm requirement: Join our engineering team for a 3 Months / 6 Months internship and gain real-world experience working on production applications",
+        "Confirm requirement: Students / Freshers (no prior full-time experience required)",
+        "Confirm requirement: Students pursuing B.Tech, BCA, MCA, or career switchers with relevant technical skills",
+        "Confirm requirement: Demonstrated ability to write basic code is required",
+        "Confirm requirement: Frontend Development Intern Internship FAQs",
+        "Confirm requirement: How does mentorship work during the Frontend Development Intern internship",
+        "Confirm requirement: Interns pair directly with senior full-stack and AI engineers at our Sector 62, Noida engineering studio on real 7\u201314 day production sprint deliverables",
+        "Confirm requirement: Every pull request receives structured code review focused on TypeScript/Python quality, automated tests, and deployment hygiene",
+        "Confirm requirement: What is the stipend, work mode, and duration for Frontend Development Intern",
+        "Confirm requirement: This role runs for 3 Months / 6 Months in Remote / On-site (Noida) mode, with a monthly stipend range of \u20b98,000 to \u20b915,000 depending on evaluation outcomes and technical readiness",
+        "Confirm requirement: Does this internship lead to a full-time engineering role at Akshora AI Labs",
+        "Confirm requirement: Yes",
+        "Confirm requirement: High-performing interns who consistently ship clean pull requests across sprints are evaluated for pre-placement offers (PPO) into Associate Software Developer and Software Engineer tracks",
+        "Confirm requirement: What portfolio or GitHub projects strengthen a Frontend Development Intern application",
+        "Confirm requirement: We prioritize working repositories demonstrating HTML, CSS, JavaScript, clean README setup instructions, environment variable safety, and genuine problem-solving over generic tutorial clones",
+        "Confirm requirement: Do interns receive verifiable completion credentials for university industrial training",
+        "Confirm requirement: Upon completing sprint milestones, interns receive an official experience record and a unique verification ID valid on akshoraailabs.com/verify for university placement cells and background checks",
+        "Confirm requirement: Explore Other Roles",
+        "Confirm requirement: Not the right fit",
+        "Confirm requirement: View our other open positions or check back later",
+        "Confirm requirement: View All Careers"
+      ],
+      "clauses": [
+        "Join our engineering team for a 3 Months / 6 Months internship and gain real-world experience working on production applications",
+        "Students / Freshers (no prior full-time experience required)",
+        "Students pursuing B.Tech, BCA, MCA, or career switchers with relevant technical skills",
+        "Demonstrated ability to write basic code is required",
+        "Frontend Development Intern Internship FAQs",
+        "How does mentorship work during the Frontend Development Intern internship",
+        "Interns pair directly with senior full-stack and AI engineers at our Sector 62, Noida engineering studio on real 7\u201314 day production sprint deliverables",
+        "Every pull request receives structured code review focused on TypeScript/Python quality, automated tests, and deployment hygiene",
+        "What is the stipend, work mode, and duration for Frontend Development Intern",
+        "This role runs for 3 Months / 6 Months in Remote / On-site (Noida) mode, with a monthly stipend range of \u20b98,000 to \u20b915,000 depending on evaluation outcomes and technical readiness",
+        "Does this internship lead to a full-time engineering role at Akshora AI Labs",
+        "Yes",
+        "High-performing interns who consistently ship clean pull requests across sprints are evaluated for pre-placement offers (PPO) into Associate Software Developer and Software Engineer tracks",
+        "What portfolio or GitHub projects strengthen a Frontend Development Intern application",
+        "We prioritize working repositories demonstrating HTML, CSS, JavaScript, clean README setup instructions, environment variable safety, and genuine problem-solving over generic tutorial clones",
+        "Do interns receive verifiable completion credentials for university industrial training",
+        "Upon completing sprint milestones, interns receive an official experience record and a unique verification ID valid on akshoraailabs.com/verify for university placement cells and background checks",
+        "Explore Other Roles",
+        "Not the right fit",
+        "View our other open positions or check back later",
+        "View All Careers"
+      ]
+    },
+    {
+      "company": "Circuvent",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 1,
+      "fn": 12,
+      "fp": 2,
+      "warning": "Model extraction needs review. Using fallback: Incomplete model response",
+      "reasons": [
+        "Model extraction needs review. Using fallback: Incomplete model response",
+        "Confirm requirement: / MCA (CSE, IT, ECE or related), or you have recently graduated and are available for a full-time internship",
+        "Confirm requirement: You have built at least one web interface yourself \u2014 a course project, a hackathon, a personal site or an open-source contribution \u2014 and you can walk us through how you structured it",
+        "Meets: Common backgrounds: Engineering, Internship, 0 years"
+      ],
+      "clauses": [
+        "Common backgrounds: Engineering, Internship, 0 years",
+        "/ MCA (CSE, IT, ECE or related), or you have recently graduated and are available for a full-time internship",
+        "You have built at least one web interface yourself \u2014 a course project, a hackathon, a personal site or an open-source contribution \u2014 and you can walk us through how you structured it"
+      ]
+    },
+    {
+      "company": "LivingAI Solutions",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 1,
+      "fn": 4,
+      "fp": 1,
+      "warning": "Review the posting: 6 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 6 model items failed evidence validation.",
+        "Confirm requirement: Evidence of independent exploration",
+        "Confirm requirement: Available for onsite work in Bengaluru, India"
+      ],
+      "clauses": [
+        "Evidence of independent exploration",
+        "Available for onsite work in Bengaluru, India"
+      ]
+    },
+    {
+      "company": "Zero2AI",
+      "actual": "Needs review",
+      "expected": "Ineligible",
+      "tp": 0,
+      "fn": 1,
+      "fp": 0,
+      "warning": "Review the posting: 14 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 14 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "Skcript",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 6,
+      "fp": 0,
+      "warning": "Review the posting: 10 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 10 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "Inspired Infotech",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 5,
+      "fn": 1,
+      "fp": 3,
+      "warning": "Review the posting: 7 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 7 model items failed evidence validation.",
+        "Confirm requirement: Final-year student or recent graduate in Computer Science, Data Science, Mathematics or related field",
+        "Confirm requirement: Solid Python fundamentals",
+        "Confirm requirement: Understanding of core ML concepts (supervised learning, overfitting, evaluation metrics)",
+        "Confirm requirement: Familiarity with pandas and scikit-learn",
+        "Confirm requirement: Work authorization",
+        "Confirm requirement: Must be eligible to work in India",
+        "Confirm requirement: Location: Hyderabad, Telangana, India",
+        "Non-blocking: Curiosity and clear communication"
+      ],
+      "clauses": [
+        "Final-year student or recent graduate in Computer Science, Data Science, Mathematics or related field",
+        "Solid Python fundamentals",
+        "Understanding of core ML concepts (supervised learning, overfitting, evaluation metrics)",
+        "Familiarity with pandas and scikit-learn",
+        "Work authorization",
+        "Must be eligible to work in India",
+        "Location: Hyderabad, Telangana, India"
+      ]
+    },
+    {
+      "company": "Orciztech",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 6,
+      "fp": 1,
+      "warning": "Review the posting: 8 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 8 model items failed evidence validation.",
+        "Confirm requirement: Available for hybrid work in Coimbatore, India"
+      ],
+      "clauses": [
+        "Available for hybrid work in Coimbatore, India"
+      ]
+    },
+    {
+      "company": "DeepCognix AI Labs",
+      "actual": "Needs review",
+      "expected": "Eligible",
+      "tp": 3,
+      "fn": 0,
+      "fp": 0,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Strong Python and a grasp of ML fundamentals expected",
+        "Confirm requirement: 3-6 months"
+      ],
+      "clauses": [
+        "Strong Python and a grasp of ML fundamentals expected",
+        "3-6 months"
+      ]
+    },
+    {
+      "company": "NextGen Forge Technologies",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 10,
+      "fp": 0,
+      "warning": "Review the posting: 10 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 10 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "KubeNine",
+      "actual": "Needs review",
+      "expected": "Ineligible",
+      "tp": 8,
+      "fn": 3,
+      "fp": 0,
+      "warning": "Review the posting: 4 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 4 model items failed evidence validation.",
+        "Confirm requirement: Computer Science graduate from the 2024 to 2026 batch",
+        "Confirm requirement: Hands-on experience with Python",
+        "Confirm requirement: Familiarity with Langchain, LangGraph, and LangSmith",
+        "Confirm requirement: Basic understanding of Docker and Kubernetes",
+        "Non-blocking: Excellent problem-solving and communication skills"
+      ],
+      "clauses": [
+        "Computer Science graduate from the 2024 to 2026 batch",
+        "Hands-on experience with Python",
+        "Familiarity with Langchain, LangGraph, and LangSmith",
+        "Basic understanding of Docker and Kubernetes"
+      ]
+    },
+    {
+      "company": "Anaxee Digital Runners",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 1,
+      "fn": 8,
+      "fp": 1,
+      "warning": "Review the posting: 12 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 12 model items failed evidence validation.",
+        "Confirm requirement: Available for onsite work in Indore, India",
+        "Meets: Available to work full-time"
+      ],
+      "clauses": [
+        "Available to work full-time",
+        "Available for onsite work in Indore, India"
+      ]
+    },
+    {
+      "company": "Vishwonix",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 7,
+      "fn": 2,
+      "fp": 2,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Currently pursuing or recently completed a degree in Computer Science, Artificial Intelligence, Data Science, or a related field.",
+        "Confirm requirement: Good understanding of Python programming fundamentals.",
+        "Confirm requirement: Basic understanding of machine learning concepts and algorithms.",
+        "Confirm requirement: Familiarity with NumPy, Pandas, and data preprocessing.",
+        "Confirm requirement: Basic understanding of model training, validation, and evaluation.",
+        "Confirm requirement: Willingness to learn new AI/ML technologies and frameworks.",
+        "Confirm requirement: Available for hybrid work in Jaipur, India",
+        "Non-blocking: Good problem-solving and analytical skills.",
+        "Non-blocking: Ability to work collaboratively in a development environment."
+      ],
+      "clauses": [
+        "Currently pursuing or recently completed a degree in Computer Science, Artificial Intelligence, Data Science, or a related field.",
+        "Good understanding of Python programming fundamentals.",
+        "Basic understanding of machine learning concepts and algorithms.",
+        "Familiarity with NumPy, Pandas, and data preprocessing.",
+        "Basic understanding of model training, validation, and evaluation.",
+        "Willingness to learn new AI/ML technologies and frameworks.",
+        "Available for hybrid work in Jaipur, India"
+      ]
+    },
+    {
+      "company": "Involynk",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 1,
+      "fn": 24,
+      "fp": 0,
+      "warning": "Review the posting: 25 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 25 model items failed evidence validation.",
+        "Meets: Available to work full-time"
+      ],
+      "clauses": [
+        "Available to work full-time"
+      ]
+    },
+    {
+      "company": "GOBT",
+      "actual": "Needs review",
+      "expected": "Eligible",
+      "tp": 2,
+      "fn": 1,
+      "fp": 17,
+      "warning": "",
+      "reasons": [
+        "Confirm requirement: Final / pre-final year students",
+        "Confirm requirement: B.Tech / B.E., BCA / MCA, B.Sc / M.Sc or similar",
+        "Confirm requirement: 6 months",
+        "Confirm requirement: Work from home",
+        "Confirm requirement: Python: clean scripting, data handling with pandas / NumPy",
+        "Confirm requirement: Open-source LLMs: running models such as Llama, Mistral or Qwen locally with Hugging Face Transformers, Ollama, llama.cpp or vLLM",
+        "Confirm requirement: RAG pipelines: document parsing and chunking, embedding models, vector databases (FAISS, Chroma, Qdrant or pgvector), retrieval and re-ranking",
+        "Confirm requirement: Fine-tuning: LoRA / QLoRA with PyTorch, preparing training datasets",
+        "Confirm requirement: Evaluation: measuring answer accuracy, retrieval quality and hallucinations",
+        "Confirm requirement: Serving: FastAPI, Docker and Git",
+        "Confirm requirement: Build and improve GOBT's in-house RAG system end to end, from ingesting documents to answering questions",
+        "Confirm requirement: Run, compare and fine-tune open-source models on our own infrastructure",
+        "Confirm requirement: Test retrieval and answers, fix weak spots, and track quality over time",
+        "Confirm requirement: Package what works as internal services other developers can use",
+        "Confirm requirement: First 2 months (probation): a free, unpaid internship while you learn our stack and work on real tasks",
+        "Confirm requirement: Evaluation: at the end of month 2 we review your work",
+        "Confirm requirement: Interns who perform well are converted to a paid internship for the remaining 4 months",
+        "Confirm requirement: Certificate: an internship certificate on completion, verifiable at gobt.in/certificates",
+        "Confirm requirement: Use the application form on this page: your details, college and year, project links and your resume as a PDF"
+      ],
+      "clauses": [
+        "Final / pre-final year students",
+        "B.Tech / B.E., BCA / MCA, B.Sc / M.Sc or similar",
+        "6 months",
+        "Work from home",
+        "Python: clean scripting, data handling with pandas / NumPy",
+        "Open-source LLMs: running models such as Llama, Mistral or Qwen locally with Hugging Face Transformers, Ollama, llama.cpp or vLLM",
+        "RAG pipelines: document parsing and chunking, embedding models, vector databases (FAISS, Chroma, Qdrant or pgvector), retrieval and re-ranking",
+        "Fine-tuning: LoRA / QLoRA with PyTorch, preparing training datasets",
+        "Evaluation: measuring answer accuracy, retrieval quality and hallucinations",
+        "Serving: FastAPI, Docker and Git",
+        "Build and improve GOBT's in-house RAG system end to end, from ingesting documents to answering questions",
+        "Run, compare and fine-tune open-source models on our own infrastructure",
+        "Test retrieval and answers, fix weak spots, and track quality over time",
+        "Package what works as internal services other developers can use",
+        "First 2 months (probation): a free, unpaid internship while you learn our stack and work on real tasks",
+        "Evaluation: at the end of month 2 we review your work",
+        "Interns who perform well are converted to a paid internship for the remaining 4 months",
+        "Certificate: an internship certificate on completion, verifiable at gobt.in/certificates",
+        "Use the application form on this page: your details, college and year, project links and your resume as a PDF"
+      ]
+    },
+    {
+      "company": "TOMIA (MACH Clearing Solutions India)",
+      "actual": "Needs review",
+      "expected": "Ineligible",
+      "tp": 0,
+      "fn": 4,
+      "fp": 1,
+      "warning": "Review the posting: 8 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 8 model items failed evidence validation.",
+        "Confirm requirement: Available for onsite work in Bangalore, India"
+      ],
+      "clauses": [
+        "Available for onsite work in Bangalore, India"
+      ]
+    },
+    {
+      "company": "Tecell",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 4,
+      "fp": 0,
+      "warning": "Review the posting: 8 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 8 model items failed evidence validation."
+      ],
+      "clauses": []
+    },
+    {
+      "company": "Lanmea",
+      "actual": "Needs review",
+      "expected": "Eligible",
+      "tp": 0,
+      "fn": 10,
+      "fp": 1,
+      "warning": "Review the posting: 8 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 8 model items failed evidence validation.",
+        "Meets: Available to work full-time"
+      ],
+      "clauses": [
+        "Available to work full-time"
+      ]
+    },
+    {
+      "company": "Vestval",
+      "actual": "Needs review",
+      "expected": "Needs review",
+      "tp": 0,
+      "fn": 6,
+      "fp": 0,
+      "warning": "Review the posting: 22 model items failed evidence validation.",
+      "reasons": [
+        "Review the posting: 22 model items failed evidence validation."
+      ],
+      "clauses": []
+    }
+  ]
+}

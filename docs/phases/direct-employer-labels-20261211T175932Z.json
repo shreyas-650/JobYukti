@@ -1,0 +1,474 @@
+{
+  "sealed_utc": "2026-12-11T17:59:32.852414+00:00",
+  "rules_sha256": {
+    "jobyukti\\matching\\actions.py": "e7926c8e098b60a9e8c19a88ea924d42587c55bb27fc8b052dbffdf15638198d",
+    "jobyukti\\matching\\criteria.py": "5cd1076e32f5a97d3d1c311bdce01a7b93d69066a263c583af3b0008da24bedc",
+    "jobyukti\\matching\\engine.py": "b483bc5398831b02cd13cc41ecfd82230b840a23028fd4e33a57b479e012270a",
+    "jobyukti\\matching\\experience.py": "a01d1734bcba1bdc0ff7b5d967f837db8cb9cfe343b2abb031e9f0352c61de86",
+    "jobyukti\\matching\\questions.py": "4ae4430da989b27488e847f7870938a3d4d13893b8b19f64ff90d604ff33c553",
+    "jobyukti\\matching\\__init__.py": "fa99b69fe1bb71068ac7df73690267328e86bca92ef6f1eb271d4f6066b9228c"
+  },
+  "profile_sha256": "81107135efd639b30f1542120f17408a406e724887d101b30b50f4e024f3b659",
+  "snapshots": "data\\audits\\20261211T175932Z\\inputs.json",
+  "method": "Manual applicant-condition anchors and profile-specific reference verdicts before running the checker. Employer-hosted pages only. Board pages scoped to the selected role and shared conditions. Soft traits, application mechanics and duties excluded unless they impose a substantive prerequisite. Remote permitted from India. Positive-enriched sample; no prior employer-name hits in the saved listings or earlier evaluation sources.",
+  "jobs": [
+    {
+      "company": "Michmer",
+      "title": "Software Development Intern",
+      "url": "https://michmer.in/careers/software-development/",
+      "location": "Remote, India",
+      "body_sha256": "39b647533a22d90d00d53ab9a943710d94ff421875535cb78f02f76db571f19d",
+      "expected": "Needs review",
+      "mandatory": [
+        "College or final-year students",
+        "2 months",
+        "Solid programming fundamentals",
+        "JavaScript or Python",
+        "comfort with Git",
+        "read code you didn't write",
+        "other people actually used"
+      ],
+      "basis": "Evidence of outside users is missing.|GitHub link or a live project"
+    },
+    {
+      "company": "GTPL",
+      "title": "Software Engineer Internship",
+      "url": "https://gtplind.com/careers",
+      "location": "Remote, India",
+      "body_sha256": "7ccf8fca78a440e9d2b77f11f42b5a043dd334364a80a909b104e7f30a24774e",
+      "expected": "Ineligible",
+      "mandatory": [
+        "6-month remote internship",
+        "Graduated in 2024 or earlier",
+        "BE / B.Tech degree",
+        "willing to relocate to Bengaluru",
+        "full-time role based in Bengaluru",
+        "unpaid internship",
+        "Within 15 days"
+      ],
+      "basis": "The form excludes 2027 graduates."
+    },
+    {
+      "company": "Lunetron Web Services",
+      "title": "Software Development Intern",
+      "url": "https://www.lunetron.com/careers",
+      "location": "Remote, India",
+      "body_sha256": "d3c0433a13043c84a6bfc4d2bf0576de95cbf3a0339bb5b19f42d3f6dfd8b962",
+      "expected": "Eligible",
+      "mandatory": [
+        "Students / Freshers",
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Git"
+      ],
+      "basis": "Current student. All four skills are confirmed."
+    },
+    {
+      "company": "Thuyonx",
+      "title": "Backend Developer Intern",
+      "url": "https://www.thuyonx.in/internship-backend-developer",
+      "location": "Remote, India",
+      "body_sha256": "4e40626ca6c3a1d8a160a5f1a9cf9a1b5b7b2b5afbe6082b78cf5fd1d48f4892",
+      "expected": "Needs review",
+      "mandatory": [
+        "8 months",
+        "20 hrs/week",
+        "undergraduate engineering",
+        "JavaScript or TypeScript",
+        "basic Node.js",
+        "basic SQL",
+        "databases, tables",
+        "REST APIs",
+        "Comfort with Git"
+      ],
+      "basis": "The specific eight-month part-time schedule needs confirmation.|something you have built"
+    },
+    {
+      "company": "Kwiko",
+      "title": "AI Engineer Intern",
+      "url": "https://www.kwiko.org/internships",
+      "location": "Bangalore / Remote, India",
+      "body_sha256": "af6f356831cdbfcc3fc21309a610dd7bb11cf41ef50eefd96641e0291a89fe75",
+      "expected": "Eligible",
+      "mandatory": [
+        "College students and recent graduates",
+        "Strong fundamentals"
+      ],
+      "basis": "Current B.Tech and confirmed AI engineering fundamentals. Duration is flexible."
+    },
+    {
+      "company": "Tanishq IT Services",
+      "title": "Software Development Intern",
+      "url": "https://www.tanishqitservices.com/careers",
+      "location": "Remote, India",
+      "body_sha256": "f3cede10a278fe64ce3d68a05ff0712edd5d927b3b6b47bd3e48112d4def8229",
+      "expected": "Needs review",
+      "mandatory": [
+        "Students & freshers",
+        "JavaScript or Python",
+        "HTML",
+        "CSS",
+        "Basics of databases",
+        "laptop or computer",
+        "reliable internet connection",
+        "availability during agreed working hours"
+      ],
+      "basis": "HTML, CSS and home equipment are unverified."
+    },
+    {
+      "company": "Enteropia",
+      "title": "Frontend Developer Intern",
+      "url": "https://enteropia.com/careers/frontend-developer-intern",
+      "location": "Bengaluru, India (remote)",
+      "body_sha256": "bfde893b7a93a1fef37354a39bc9ca1ab6b5120b1e473f3e43a2e6983feef37d",
+      "expected": "Needs review",
+      "mandatory": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "responsive web design",
+        "Git and GitHub",
+        "REST APIs"
+      ],
+      "basis": "Responsive design and CSS are unconfirmed."
+    },
+    {
+      "company": "Akshora AI Labs",
+      "title": "Frontend Development Intern",
+      "url": "https://akshoraailabs.com/careers/internships/frontend-development-intern",
+      "location": "Noida / Remote, India",
+      "body_sha256": "64b5be50088b76d13ea96fa022f870b408044fed7d6f2d561e473a248fc8d5df",
+      "expected": "Needs review",
+      "mandatory": [
+        "3 Months / 6 Months",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React.js",
+        "Git",
+        "Students / Freshers",
+        "write basic code"
+      ],
+      "basis": "CSS and a working HTML project are unconfirmed.|working HTML projects"
+    },
+    {
+      "company": "Circuvent",
+      "title": "Frontend UI Intern",
+      "url": "https://career.circuvent.com/jobs/frontend-ui-intern-btech-cse-it-3rd-final-year?company=circuvent.com",
+      "location": "Hyderabad / Remote, India",
+      "body_sha256": "365ae083f6849e61439a77f50b6cbb4c0c6555fe1f55f3755731deec4b0ab052",
+      "expected": "Needs review",
+      "mandatory": [
+        "3rd or final year",
+        "at least one web UI project",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "able to learn React quickly",
+        "Git for version control",
+        "written and spoken English",
+        "3–6 month",
+        "full-time internship",
+        "reliable internet connection",
+        "quiet place for video calls",
+        "overlap with IST working hours"
+      ],
+      "basis": "CSS, English and the remote setup need confirmation.|link to something you have built"
+    },
+    {
+      "company": "LivingAI Solutions",
+      "title": "Applied AI Engineer Intern",
+      "url": "https://livingai.in/careers/",
+      "location": "Bengaluru, India",
+      "body_sha256": "b26fa9d2b365844286efe07067f7e57d5558c7f54b104fdab026fe7f02a0e53d",
+      "expected": "Needs review",
+      "mandatory": [
+        "On-site",
+        "Basic proficiency in Python",
+        "linear algebra",
+        "core machine learning concepts",
+        "Evidence of independent exploration"
+      ],
+      "basis": "Linear algebra proficiency is unconfirmed."
+    },
+    {
+      "company": "Zero2AI",
+      "title": "Software Engineer Intern",
+      "url": "https://www.zero2ai.in/home/Carier",
+      "location": "Bengaluru, India",
+      "body_sha256": "bb30794a34dcd64b9d5dd3c73b85d0fa72c60eba1a5e0bd8a996b40c3d7442ed",
+      "expected": "Ineligible",
+      "mandatory": [
+        "B.Tech Computer Science graduates"
+      ],
+      "basis": "Requires a completed degree. Graduation is expected in 2027."
+    },
+    {
+      "company": "Skcript",
+      "title": "AI Engineering Intern",
+      "url": "https://www.skcript.com/careers/ai-engineering-intern",
+      "location": "Chennai, India",
+      "body_sha256": "daa34fe1eca72594aa417d6eb779a112c3dd37a1d2ec64f1c3a93f051157f21a",
+      "expected": "Needs review",
+      "mandatory": [
+        "student or a recent graduate",
+        "Chennai office at least three days a week",
+        "have built something real",
+        "can show it and explain the tradeoffs",
+        "comfortable writing code",
+        "use AI tools"
+      ],
+      "basis": "Chennai office attendance is unconfirmed."
+    },
+    {
+      "company": "Inspired Infotech",
+      "title": "AI / Machine Learning Intern",
+      "url": "https://inspiredinfotech.com/jobs/ai-ml-intern-hyderabad.html",
+      "location": "Hyderabad, India",
+      "body_sha256": "ed13ae7f094960cf5f990c31299aa9d018779a196f82a3cdc46c85dbcb4c58c6",
+      "expected": "Needs review",
+      "mandatory": [
+        "Final-year student or recent graduate",
+        "Solid Python fundamentals",
+        "core ML concepts",
+        "pandas",
+        "scikit-learn",
+        "legally eligible to work in India"
+      ],
+      "basis": "Work authorization and scikit-learn are unconfirmed."
+    },
+    {
+      "company": "Orciztech",
+      "title": "Backend Development Intern",
+      "url": "https://orciztech.com/careers/",
+      "location": "Coimbatore, India",
+      "body_sha256": "c03468fc23d0fb538fc6d39877b9410d8dd87afb4f07f76351b064adac085f8b",
+      "expected": "Needs review",
+      "mandatory": [
+        "3 months",
+        "On-site / Hybrid",
+        "Students and recent graduates",
+        "Node.js or Python",
+        "REST APIs",
+        "SQL"
+      ],
+      "basis": "Coimbatore attendance is unconfirmed."
+    },
+    {
+      "company": "DeepCognix AI Labs",
+      "title": "Machine Learning Intern",
+      "url": "https://deepcognix.com/internships",
+      "location": "Bengaluru / Remote, India",
+      "body_sha256": "5de8b1a818f94f3c223eadd04332293e8c7115f8b6302742d46a8721e3e72b69",
+      "expected": "Eligible",
+      "mandatory": [
+        "3-6 months",
+        "Strong Python",
+        "ML fundamentals"
+      ],
+      "basis": "Confirmed six-month availability, Python, ML and Bengaluru attendance."
+    },
+    {
+      "company": "NextGen Forge Technologies",
+      "title": "Data Science Intern",
+      "url": "https://www.nextgenforgetechnologies.com/careers",
+      "location": "Remote, India",
+      "body_sha256": "8ee3aedec7cc4652378746b79bda06379311691d2d5d4fd74af2021f0cfc6cff",
+      "expected": "Needs review",
+      "mandatory": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "Statistics",
+        "Probability Fundamentals",
+        "Matplotlib",
+        "Seaborn",
+        "SQL",
+        "Machine Learning",
+        "Scikit-learn"
+      ],
+      "basis": "Several listed libraries and statistics are unconfirmed."
+    },
+    {
+      "company": "KubeNine",
+      "title": "Software Engineer Intern",
+      "url": "https://careers.kubenine.com/jobs/apply/63680408344561819764/",
+      "location": "Remote, India",
+      "body_sha256": "a584d7c5301bc47049a7cfd3e1a867af2e5df7e1a3c11707ab914112787d3c7d",
+      "expected": "Ineligible",
+      "mandatory": [
+        "Computer Science graduate",
+        "2024 to 2026 batch",
+        "strong academic background",
+        "Hands-on experience with Python",
+        "Langchain",
+        "LangGraph",
+        "LangSmith",
+        "Docker",
+        "Kubernetes",
+        "3 to 6 months",
+        "40 hours per week"
+      ],
+      "basis": "Graduation in 2027 misses the mandatory cohort."
+    },
+    {
+      "company": "Anaxee Digital Runners",
+      "title": "Agentic AI Engineer Intern",
+      "url": "https://anaxee.com/careers/jobs/agentic-ai-engineer-intern/",
+      "location": "Indore, India",
+      "body_sha256": "670d3959185932772699914b2d40caf1b5f729826879d52f277401c38655bc51",
+      "expected": "Needs review",
+      "mandatory": [
+        "3rd-year or final-year",
+        "travel 2-3 times",
+        "at least one AI agent or automation that runs on its own",
+        "Python or JavaScript/TypeScript",
+        "use AI coding tools every day",
+        "Indore is home base",
+        "Full-time",
+        "100% in-office",
+        "3, 6 or 12 months"
+      ],
+      "basis": "Indore residence, field travel and the autonomous project requirement are unconfirmed."
+    },
+    {
+      "company": "Vishwonix",
+      "title": "AI/ML Intern",
+      "url": "https://www.vishwonix.com/careers/ai-ml-intern",
+      "location": "Jaipur, India",
+      "body_sha256": "9fb3c9d0e0a40bff2426d0d994b31d7374063db9ee46efb6863d20bb504b6c5b",
+      "expected": "Needs review",
+      "mandatory": [
+        "Jaipur / Hybrid",
+        "0–1 years",
+        "degree in Computer Science",
+        "Python programming fundamentals",
+        "machine learning concepts and algorithms",
+        "NumPy",
+        "Pandas",
+        "data preprocessing",
+        "model training, validation, and evaluation"
+      ],
+      "basis": "Jaipur hybrid attendance is unconfirmed."
+    },
+    {
+      "company": "Involynk",
+      "title": "Software Development Engineer Intern",
+      "url": "https://careers.involynk.com/careers/job/1b35b049-cf36-433e-b086-19ecbd1a108d",
+      "location": "Remote, India",
+      "body_sha256": "cd955ae7a2925d92a5a2fe388478b67ce13a286199abaccd15092f5c3c02f6b1",
+      "expected": "Needs review",
+      "mandatory": [
+        "3–6 Months",
+        "Full-Time",
+        "programming fundamentals",
+        "Data Structures & Algorithms",
+        "Object-Oriented Programming",
+        "at least one programming language",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "modern frameworks",
+        "backend development",
+        "REST APIs",
+        "authentication concepts",
+        "API integration",
+        "relational databases",
+        "Git",
+        "software development workflows",
+        "clean code principles",
+        "design patterns",
+        "debugging",
+        "Artificial Intelligence",
+        "Large Language Models",
+        "equivalent degree",
+        "computer science fundamentals",
+        "Demonstrated coding skills"
+      ],
+      "basis": "HTML, CSS and authentication are unconfirmed."
+    },
+    {
+      "company": "GOBT",
+      "title": "AI Developer Intern",
+      "url": "https://gobt.in/careers",
+      "location": "Remote, India",
+      "body_sha256": "670e2a7542c33e5a08127dce6b3b378498a21b035fb2c8957533e9433267ff41",
+      "expected": "Eligible",
+      "mandatory": [
+        "6 months",
+        "final-year and pre-final-year students",
+        "B.Tech / B.E."
+      ],
+      "basis": "Current B.Tech, 2027 cohort and six-month availability. The tools listed describe the work. The first two months are unpaid."
+    },
+    {
+      "company": "TOMIA (MACH Clearing Solutions India)",
+      "title": "Software Engineer Intern",
+      "url": "https://luminegrp.wd3.myworkdayjobs.com/en-US/TOMIA/job/Remote-Bengaluru-India/Software-Engineer-Intern_JR108244",
+      "location": "Bangalore, India",
+      "body_sha256": "efda3c08715fb676f6f33f6c5e073b8ab7e44328347b575c3286c5f124d1e8f5",
+      "expected": "Ineligible",
+      "mandatory": [
+        "WFO",
+        "Degree in computer science",
+        "programming fundamentals",
+        "object-oriented design knowledge"
+      ],
+      "basis": "The employer requires a degree. The student has not yet graduated."
+    },
+    {
+      "company": "Tecell",
+      "title": "Software Engineer Intern",
+      "url": "https://careers.tecell.in/jobs/01a1ff0a-21e8-7e75-bb78-e17358385b66",
+      "location": "Bangalore / Remote, India",
+      "body_sha256": "2d0915d33d14f9a97a2fc6410d010516f9dd1808eb5169be6de821c716bbf334",
+      "expected": "Needs review",
+      "mandatory": [
+        "minimum 3 months",
+        "or studying towards it",
+        "React, Node.js or Python",
+        "projects shown in the CV (with repository links)"
+      ],
+      "basis": "A project repository link on the CV is unverified."
+    },
+    {
+      "company": "Lanmea",
+      "title": "AI & Software Engineering Intern",
+      "url": "https://www.lanmea.com/careers/ai-software-engineering-intern",
+      "location": "Bangalore, India",
+      "body_sha256": "1620ce25396fcc01594e0c7e5d98a653ba9c579b12851a6743dd51ac4f234845",
+      "expected": "Eligible",
+      "mandatory": [
+        "2-4 months",
+        "Full-time availability",
+        "final year of",
+        "modern web frameworks",
+        "front-end and back-end",
+        "Hands-on fluency with AI tools",
+        "experience building with LLMs",
+        "analytics or cloud infrastructure",
+        "has built something of their own",
+        "interest in finance, private markets, tech or B2B advisory"
+      ],
+      "basis": "Student graduating in 2027. Confirmed full-time and six-month availability, Bengaluru, full-stack and AI projects, AWS and interest in building technology."
+    },
+    {
+      "company": "Vestval",
+      "title": "Python Developer Intern",
+      "url": "https://www.vestval.com/careers/python-developer-intern",
+      "location": "Mumbai / Pune / Remote, India",
+      "body_sha256": "0f7cb11f9e0acb5d06f7774189a0c5be52ecc62719ca57158f21e85d109b5fed",
+      "expected": "Needs review",
+      "mandatory": [
+        "Solid Python fundamentals",
+        "Familiarity with FastAPI / Flask / Django",
+        "Basic SQL",
+        "comfort with Git",
+        "Students or recent graduates",
+        "built something real in Python"
+      ],
+      "basis": "Python typing and shipped work beyond coursework are unverified."
+    }
+  ]
+}
