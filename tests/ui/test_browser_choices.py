@@ -40,6 +40,10 @@ def test_choice_ui_to_actual_controls(tmp_path, monkeypatch, platform):
     initial = prepare(directory, [job], job, open_page=mock.open)
     assert initial["status"] == INPUT and len(initial["fields"]) == 5
     monkeypatch.setattr(application_review, "saved_jobs", lambda _: [job])
+    from functools import partial
+    from jobyukti.ui import website
+    monkeypatch.setattr(website, "check_website", partial(website.check_website, open_page=mock.open))
+    monkeypatch.setattr(application_review, "prepare", partial(prepare, open_page=mock.open))
     app = AppTest.from_string("from pathlib import Path\nfrom jobyukti.ui.application_review import render_queue\n"
         + "render_queue(Path(" + repr(str(directory)) + "))", default_timeout=30).run()
     assert not app.exception and not any(w.value for w in app.checkbox)
@@ -56,8 +60,8 @@ def test_choice_ui_to_actual_controls(tmp_path, monkeypatch, platform):
     profile, revision = read_profile(directory)
     assert profile["facts"]["Choice: " + GROUP]["selected"] == ["Code"]
     assert profile["facts"]["Choice: " + GROUP]["options"] == ITEMS
-    assert not review_previews(records(directory, [job]), profile, revision)[key(job)]["signature"]
-    row = prepare(directory, [job], job, open_page=mock.open)
+    row = review_previews(records(directory, [job]), profile, revision)[key(job)]
+    assert row["signature"] and row["signature"] != initial["signature"]
     assert [f["value"] for f in row["fields"]] == ["candidate@example.test", ["Code"], "Late", "Vim", None]
     assert row["status"] == READY and not mock.posts
     # A different set of choices must not inherit even an otherwise matching selection.

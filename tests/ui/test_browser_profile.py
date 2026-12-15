@@ -38,7 +38,7 @@ def exercise(url, data, receipt=True, after_save=None):
                 page.goto(url)
                 page.get_by_text("Profile", exact=True).first.click()
                 page.get_by_role("tab", name="About me").click()
-                page.get_by_role("button", name="Save detail").wait_for()
+                page.get_by_role("button", name="Save detail", exact=True).wait_for()
                 page.wait_for_timeout(800)
                 def choose(label, option):
                     from playwright.sync_api import TimeoutError as BrowserTimeout, expect
@@ -209,7 +209,9 @@ def test_manual_application_and_tracker(browser_app):
         page.get_by_role("textbox", name="Search by job, skill, company or city").press("Enter")
         job = page.get_by_role("combobox", name="Choose a job")
         expect(job).to_be_visible()
-        expect(page.get_by_role("link", name="Open employer page")).to_have_attribute("href", re.compile(r"lever\.co/drivetrain/"))
+        expect(page.get_by_role("link", name="Open company website")).to_have_attribute("href", re.compile(r"lever\.co/drivetrain/"))
+        expect(page.get_by_role("button", name="Apply", exact=True)).to_be_visible()
+        expect(page.get_by_role("button", name="Fill application")).to_have_count(0)
         draft = page.get_by_role("textbox", name="Cover note draft")
         page.wait_for_function("""() => {
             const drafts = document.querySelectorAll('textarea[aria-label="Cover note draft"]');
@@ -220,30 +222,43 @@ def test_manual_application_and_tracker(browser_app):
         from jobyukti.matching.review import confirmed_answer, review
         from jobyukti.profile.model import confirmed_facts
         from jobyukti.profile.store import read_profile
-        link = page.get_by_role("link", name="Open employer page").get_attribute("href")
+        link = page.get_by_role("link", name="Open company website").get_attribute("href")
+        page.context.route(link, lambda r: r.fulfill(content_type="text/html", body="Company website"))
+        with page.expect_popup() as popup:
+            page.get_by_role("link", name="Open company website").click()
+        popup.value.close()
+        journal = data / "applications.json"
+        assert not journal.exists() or not json.loads(journal.read_bytes())
         saved = json.loads((data / "discovery/drivetrain.json").read_bytes())["jobs"]
         posting = next(j for j in saved.values() if j["url"] == link)
         profile = read_profile(data)[0]
         _, items = review(posting, profile, data)
         item = next(i for i in items if i["mandatory"] and i["evidence_quote"])
         expect(page.get_by_role("checkbox", name=item["text"], exact=True)).to_be_visible()
-        expect(page.get_by_text(item["evidence_quote"], exact=True).last).to_be_visible()
+        # The short offline fixture repeats the same sentence in the collapsed full posting.
+        review_section = page.locator("details").filter(has=page.get_by_text("Review the requirements", exact=True))
+        expect(review_section.get_by_text(item["evidence_quote"], exact=True).first).to_be_visible()
         evidence = "Required · " + confirmed_answer(item["text"], confirmed_facts(profile))
         expect(page.get_by_text(evidence, exact=True).first).to_be_visible()
         draft.fill("My edited cover note")
         page.get_by_role("textbox", name="My notes").fill("Recorded in the browser test")
-        page.get_by_role("button", name="I applied", exact=True).click()
-        expect(page.get_by_text("recorded as Applied.", exact=False)).to_be_visible(timeout=20000)
+        page.get_by_role("button", name="I applied manually", exact=True).click()
+        expect(page.get_by_text("recorded as Applied manually.", exact=False)).to_be_visible(timeout=20000)
         page.get_by_text("Applications", exact=True).first.click()
         expect(page.get_by_role("heading", name="Application tracker")).to_be_visible()
         with page.expect_download() as download:
             page.get_by_role("button", name="Export tracker to CSV").click()
         import csv
-        from datetime import date
+        from jobyukti.ui.tracker import today
         with open(download.value.path(), encoding="utf-8-sig", newline="") as f:
             row, = list(csv.DictReader(f))
-        assert (row["Company"], row["Status"], row["Applied date"]) == ("Drivetrain", "Applied", str(date.today()))
+        assert (row["Company"], row["Status"], row["Applied date"]) == ("Drivetrain", "Applied manually", today())
         assert row["Notes"] == "Recorded in the browser test"
         record, = json.loads((data / "applications.json").read_bytes()).values()
         assert record["cover"] == "My edited cover note"
+        assert record["reported_by"] == "user" and "proof" not in record
+        page.get_by_role("button", name="Undo I applied manually").click()
+        expect(page.get_by_role("button", name="Undo I applied manually")).to_have_count(0)
+        record, = json.loads((data / "applications.json").read_bytes()).values()
+        assert record["status"] == "Saved" and not record.get("ever_applied")
         browser.close()

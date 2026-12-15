@@ -13,6 +13,9 @@ from jobyukti.ui.tracker import application_form, ask_outcome, key, locked, need
 from jobyukti.matching.review import HINTS
 from jobyukti.profile.store import read_profile
 from jobyukti.application_queue import prepare
+from jobyukti.ui.website import website_controls
+from jobyukti import assistance_state as sessions
+from jobyukti.ui.wording import display_name
 
 
 def saved_jobs(data_dir):
@@ -33,7 +36,12 @@ def render_jobs(data_dir):
         with st.expander("Job board updates"):
             for name, state in states.items():
                 if state["error"]:
-                    st.warning(f'{name}: {state["error"]} Previously saved results are still available.')
+                    st.warning(f"Couldn’t update {name}. You can still see saved jobs.")
+            if any(s["error"] for s in states.values()):
+                with st.expander("Show error details"):
+                    for name, state in states.items():
+                        if state["error"]:
+                            st.text(f'{name} · {state["error"]}')
             latest = max((s["last_success"] or "" for s in states.values()), default="")
             st.caption(f"Last successful refresh: {latest or 'No refresh yet'}")
         jobs = [dict(job, _key=f"{c.board}/{key}") for c in boards
@@ -56,28 +64,39 @@ def render_jobs(data_dir):
             selected = st.selectbox("Choose a job", list(by_key), format_func=labels.__getitem__)
             job = by_key[selected]
             st.subheader(job["title"])
-            st.write(" · ".join(filter(None, (job["employer"], job["location"], job["type"], job["status"]))))
+            st.write(" · ".join(filter(None, (job["employer"], job["location"], job["type"], display_name(job["status"])))))
             with st.expander("Posting details"):
                 st.caption(f'{job["_match"].score} points · Posting {job["posting_id"]}')
                 st.caption(f'Posted: {job["posted"] or "Unknown"} | Last checked: {job["last_checked"]}')
             tracked = records(data_dir, jobs).get(key(job), {})
+            st.link_button("Open company website", job["url"])
             if needs_confirmation(tracked):
                 ask_outcome(data_dir, jobs, key(job), tracked)
-            elif st.button("Prepare application", type="primary", disabled=locked(tracked)):
-                with st.spinner("Reading the employer form and filling confirmed answers…"):
-                    prepare(data_dir, jobs, job)
-                st.session_state.section = "Needs my help"
-                st.session_state.review_selection = key(job)
-                st.rerun()
+            elif sessions.paused(data_dir):
+                st.info("Applications are paused. Click Allow Continue in the sidebar when you're ready.")
+            elif sessions.status(data_dir, key(job)) and not locked(tracked) and tracked.get("status") != "Skipped":
+                if st.button("Review application", type="primary"):
+                    st.session_state.section = "Needs my help"
+                    st.session_state.review_selection = key(job)
+                    st.rerun()
+            elif not locked(tracked) and tracked.get("status") != "Skipped":
+                form_url = website_controls(job, applying=True)
+                if form_url:
+                    with st.spinner("Reading the employer form and filling confirmed answers…"):
+                        preview = prepare(data_dir, jobs, job, form_url=form_url,
+                                          expected_version=tracked.get("version"))
+                    st.session_state.setdefault("preview_attempts", {})[key(job)] = (
+                        preview["version"], form_url, preview["revision"])
+                    st.session_state.section = "Needs my help"
+                    st.session_state.review_selection = key(job)
+                    st.rerun()
             application_form(data_dir, jobs, job, read_profile(data_dir)[0])
             similar = [other for other in jobs if other["_key"] != job["_key"] and other["employer"] == job["employer"]
                        and (other["location"] or "").casefold() == (job["location"] or "").casefold()
                        and SequenceMatcher(None, other["title"].casefold(), job["title"].casefold()).ratio() >= 0.88]
             if similar:
                 st.caption("Similar postings at this company: " + ", ".join(j["title"] for j in similar))
-            if job["source"] == "Manual":
-                st.link_button("Open official posting to check availability", job["url"])
-            elif st.button("Check if this job is still open"):
+            if job["source"] != "Manual" and st.button("Check if this job is still open"):
                 company = next(c for c in boards if c.name == job["employer"])
                 state = refresh(data_dir, company)
                 current = state["jobs"].get(job["posting_id"], {})
@@ -118,7 +137,7 @@ def render_jobs(data_dir):
             rows.append({"Company": c.name, "Website": "https://" + c.website, "Careers page": c.careers,
                          "Hiring platform": c.ats, "How to find jobs": "Public feed" if c.board else "Manual link",
                          "Last successful check": state.get("last_success"),
-                         "Status": state.get("error") or ("Ready" if state.get("last_success") else
-                                   ("Awaiting refresh" if c.board else "Manual"))})
+                         "Status": "Could not update" if state.get("error") else ("Ready" if state.get("last_success") else
+                                   ("Refresh to load jobs" if c.board else "Manual"))})
         st.dataframe(rows, hide_index=True, column_config={
             "Website": st.column_config.LinkColumn(), "Careers page": st.column_config.LinkColumn()})

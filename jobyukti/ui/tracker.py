@@ -2,7 +2,7 @@
 import csv
 import io
 import json
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from uuid import uuid4
@@ -13,6 +13,7 @@ from jobyukti.matching.actions import read_actions
 from jobyukti.matching.review import HINTS, confirmed_answer, review
 from jobyukti.profile.model import confirmed_facts
 from jobyukti.storage import file_lock
+from jobyukti.ui.wording import display_name
 
 APPLIED = {"Applied", "Applied manually"}
 UNCLEAR = "Unclear - check manually"
@@ -46,7 +47,7 @@ def records(data_dir, jobs):
         status = actions.get(job["_key"])
         if status in priority:
             saved.setdefault(key(job), dict(company=job["employer"], role=job["title"], url=job["url"],
-                status="Applied" if status == "Applied manually" else status, hint="Check requirements",
+                status=status, hint="Check requirements",
                 applied="", deadline=job.get("deadline") or "", follow_up="", notes=""))
     return saved
 
@@ -62,15 +63,54 @@ def update_records(data_dir, jobs, change):
         return result
 
 
+_DECISION_FIELDS = ("status", "reason", "applied", "ever_applied", "updated_day", "reported_by")
+
+
+def user_decision(row, status, *, applied_date=None, resolving=False):
+    if locked(row) and not (resolving and needs_confirmation(row)):
+        raise ValueError("This job already has an application or an unresolved attempt.")
+    if status not in {"Applied manually", "Skipped"} or "undo" in row:
+        raise ValueError("Undo the previous choice first.")
+    row["undo"] = {k: row[k] for k in _DECISION_FIELDS if k in row}
+    row.update(status=status, updated_day=today(), version=uuid4().hex, reported_by="user")
+    if status == "Applied manually":
+        row.update(ever_applied=True, applied=applied_date or today(), reason="Reported by you.")
+    else:
+        row.update(reason="Skipped by you.")
+
+
+def undo_decision(data_dir, jobs, uid, version):
+    def change(rows):
+        row = rows[uid]
+        if (row.get("version") != version or row.get("status") not in {"Applied manually", "Skipped"}
+                or "undo" not in row or row.get("reported_by") != "user"):
+            raise ValueError("This choice can no longer be undone. Check the current status.")
+        previous = row.pop("undo")
+        for name in _DECISION_FIELDS:
+            row.pop(name, None)
+        row.update(previous)
+        row.setdefault("status", "Saved")
+        row["version"] = uuid4().hex
+    update_records(data_dir, jobs, change)
+
+
+def undo_button(directory, jobs, uid, row):
+    if "undo" in row and row.get("reported_by") == "user":
+        label = "Undo Skip" if row["status"] == "Skipped" else "Undo I applied manually"
+        if st.button(label, key="undo-" + uid + row["version"]):
+            undo_decision(directory, jobs, uid, row["version"])
+            st.rerun()
+
+
 def confirm_outcome(data_dir, jobs, uid, version, applied):
     def change(rows):
         row = rows[uid]
         if row.get("version") != version or not needs_confirmation(row):
             raise ValueError("This application changed. Check its current status.")
         if applied:
-            row.update(status="Applied manually", ever_applied=True,
-                       applied=row.get("applied") or row.get("attempt_day") or today(),
-                       reason="Confirmed by you.")
+            user_decision(row, "Applied manually", resolving=True,
+                          applied_date=row.get("applied") or row.get("attempt_day") or today())
+            return
         else:
             # Keep the complete prior record, including links to any saved evidence.
             history = row.pop("history", [])
@@ -92,18 +132,25 @@ def ask_outcome(data_dir, jobs, uid, row):
             st.rerun()
 
 
-def save(data_dir, jobs, job, changes):
+def save(data_dir, jobs, job, changes, *, expected_version=...):
     def apply(rows):
         row = rows.setdefault(key(job), {})
+        if expected_version is not ... and row.get("version") != expected_version:
+            raise ValueError("This application changed. Review its current status.")
         if needs_confirmation(row):
             raise ValueError("Please answer “Did you apply?” first.")
-        if row.get("status") in APPLIED and changes.get("status") == "Skipped":
+        if changes.get("status") in APPLIED | {"Skipped"}:
+            status = "Skipped" if changes["status"] == "Skipped" else "Applied manually"
+            user_decision(row, status, applied_date=changes.get("applied"))
+        elif "status" in changes and locked(row):
             raise ValueError("This application is already recorded.")
-        if changes.get("status") in APPLIED:
-            row["ever_applied"] = True
-        if row.get("version"):
-            row["version"] = uuid4().hex
-        row.update(company=job["employer"], role=job["title"], url=job["url"], **changes)
+        row.setdefault("status", "Saved")
+        row.setdefault("hint", "Check requirements")
+        row.setdefault("company", job["employer"])
+        row.setdefault("role", job["title"])
+        row.setdefault("url", job["url"])
+        row.update({k: v for k,v in changes.items() if k in {"hint", "notes", "cover", "follow_up", "deadline"}})
+        row["version"] = uuid4().hex
     update_records(data_dir, jobs, apply)
 
 
@@ -111,8 +158,7 @@ def application_form(data_dir, jobs, job, profile):
     uid = key(job)
     row = records(data_dir, jobs).get(uid, {})
     hint = HINTS[job["_match"].status]
-    st.write(f"**Fit hint · {hint}**")
-    st.link_button("Open employer page", job["url"])
+    st.write(f"**Job match · {display_name(hint)}**")
     with st.expander("Review the requirements"):
         facts = confirmed_facts(profile)
         if not job["_items"]:
@@ -132,32 +178,39 @@ def application_form(data_dir, jobs, job, profile):
     if skills := facts.get("Skills"):
         draft += " My skills include " + ", ".join(s.strip() for s in skills.split(",")[:3]).rstrip(".") + "."
     draft += "\n\nThank you for considering my application."
-    with st.expander("Cover note, dates and manual tracking"):
-        st.caption("After you submit on the employer page, choose I applied to record it here.")
-        with st.form("application-" + uid, enter_to_submit=False):
+    if row.get("status") in APPLIED | {"Skipped"}:
+        st.info(row["status"] + (" · Reported by you" if row.get("reported_by") == "user" else ""))
+        undo_button(data_dir, jobs, uid, row)
+    with st.form("application-" + uid, enter_to_submit=False):
+        with st.expander("Cover note, dates and manual tracking"):
             cover = st.text_area("Cover note draft", row.get("cover", draft))
             notes = st.text_area("My notes", row.get("notes", ""))
             follow = st.date_input("Follow-up date", value=row.get("follow_up") or None)
             deadline = st.date_input("Application deadline", value=row.get("deadline") or job.get("deadline") or None)
-            applied = st.date_input("Applied date", value=row.get("applied") or None)
-            mark = st.form_submit_button("I applied")
-            skip = st.form_submit_button("Skip", disabled=locked(row))
+            applied = st.date_input("Applied date", value=row.get("applied") or None, disabled=locked(row))
             edit = st.form_submit_button("Save notes and draft")
-            if mark or skip or edit:
-                status = "Applied" if mark else "Skipped" if skip else row.get("status", "Saved")
-                save(data_dir, jobs, job, dict(status=status, hint=hint, notes=notes, cover=cover,
-                     applied=str(applied or (date.today() if mark else "")), follow_up=str(follow or ""),
-                     deadline=str(deadline or "")))
-                st.session_state.job_notice = f"{job['title']} at {job['employer']} recorded as {status}."
-                st.rerun()
+        mark = skip = False
+        if not locked(row) and row.get("status") != "Skipped":
+            st.caption("After you submit on the company website, record it here.")
+            left, right = st.columns(2)
+            mark = left.form_submit_button("I applied manually")
+            skip = right.form_submit_button("Skip")
+        if mark or skip or edit:
+            changes = dict(hint=hint, notes=notes, cover=cover, follow_up=str(follow or ""), deadline=str(deadline or ""))
+            if mark or skip:
+                changes.update(status="Applied manually" if mark else "Skipped", applied=str(applied or today()))
+            save(data_dir, jobs, job, changes, expected_version=row.get("version"))
+            st.session_state.job_notice = ("Notes saved." if edit else
+                f"{job['title']} at {job['employer']} recorded as {changes['status']}.")
+            st.rerun()
 
 
 def tracker(data_dir, jobs, profile):
     st.header("Application tracker")
     filters, sorting = st.columns(2)
     status = filters.selectbox("Filter by status", ["All", "Applied", "Applied manually", "Skipped", "Saved", "Ready to review",
-                                               "Needs my input", "Unclear - check manually", "Failed"])
-    sort = sorting.selectbox("Sort tracker by", ["Deadline, then fit hint", "Fit hint, then deadline"])
+                                               "Needs my input", "Unclear - check manually", "Failed"], format_func=display_name)
+    sort = sorting.selectbox("Sort tracker by", ["Deadline, then job match", "Job match, then deadline"])
     rows = [r for r in records(data_dir, jobs).values() if status == "All" or r["status"] == status]
     by_url = {j["url"]: j for j in jobs}
     for row in rows:
@@ -166,13 +219,19 @@ def tracker(data_dir, jobs, profile):
             row["hint"] = HINTS[match.status]
     def order(row):
         deadline = row.get("deadline") or "9999-12-31"
-        hint = list(HINTS.values()).index(row["hint"])
+        hint = list(HINTS.values()).index(row.get("hint", "Check requirements"))
         return (deadline, hint) if sort.startswith("Deadline") else (hint, deadline)
-    fields = {"company":"Company", "role":"Role", "status":"Status", "hint":"Fit hint", "deadline":"Deadline",
+    fields = {"company":"Company", "role":"Role", "status":"Status", "hint":"Job match", "deadline":"Deadline",
               "applied":"Applied date", "follow_up":"Follow-up date", "notes":"Notes", "url":"Employer link"}
-    table = [{label:r.get(k,"") for k,label in fields.items()} for r in sorted(rows, key=order)]
+    table = [{label: display_name(r.get(k, "")) if k in {"status", "hint"} else r.get(k, "")
+              for k, label in fields.items()} for r in sorted(rows, key=order)]
     if table:
         st.dataframe(table, hide_index=True, column_config={"Employer link":st.column_config.LinkColumn()})
+        choices = {key(dict(employer=r["company"], title=r["role"])): r for r in rows if "undo" in r}
+        if choices:
+            uid = st.selectbox("Correct a manual choice", list(choices), format_func=lambda k:
+                " · ".join(choices[k][f] for f in ("company", "role", "status")))
+            undo_button(data_dir, jobs, uid, choices[uid])
     else:
         st.info("No applications with this status.")
     output = io.StringIO()

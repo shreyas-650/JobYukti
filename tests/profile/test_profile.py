@@ -5,7 +5,7 @@ from datetime import date
 import pytest
 
 from jobyukti.profile import store
-from jobyukti.profile.model import FACTS, PREFERENCES, confirmed_facts, decode, empty_profile, encode
+from jobyukti.profile.model import FACTS, PAY_FIELDS, PREFERENCES, confirmed_facts, decode, empty_profile, encode
 from jobyukti.storage import initialize_storage
 
 
@@ -14,6 +14,9 @@ def example():
     for field in FACTS:
         profile["facts"][field] = {"value": "Example " + field, "source": "Manual entry",
                                     "confirmed_on": "2025-01-01", "expires_on": None}
+        if field in PAY_FIELDS:
+            profile["facts"][field].update(value="5000", role="Internship", currency="INR",
+                                           period="Monthly", basis="Stipend")
     profile["preferences"] = {p: "Sample " + p for p in PREFERENCES}
     profile["answers"]["Can you relocate?"] = "Within Pune."
     profile["resume"] = {"format": "pdf", "content": base64.b64encode(b"fixture").decode()}

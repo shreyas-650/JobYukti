@@ -27,10 +27,10 @@ def test_application_record_shared_across_locations(tmp_path):
     set_action(tmp_path, "a", "Applied manually")
     set_action(tmp_path, "b", "Saved")
     previous, = records(tmp_path, jobs).values()
-    assert previous["status"] == "Applied" and previous["applied"] == ""
+    assert previous["status"] == "Applied manually" and previous["applied"] == ""
     save(tmp_path, jobs, second, {"notes": "Check deadline"})
     updated, = records(tmp_path, jobs).values()
-    assert updated["notes"] == "Check deadline" and updated["status"] == "Applied"
+    assert updated["notes"] == "Check deadline" and updated["status"] == "Applied manually"
 
 
 def test_checklist_distinguishes_answers_from_related_skills():

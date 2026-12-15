@@ -40,10 +40,11 @@ def test_contact_equivalence_keeps_preferred_name_separate_and_rejects_conflict(
 
 def test_equivalent_confirmations_and_conflicts():
     facts = {"Requirement: available for onsite work in Bengaluru": "Yes"}
-    question = "Are you able to work from our Bangalore office for the duration of the internship?"
+    question = "Are you able to work from our Bangalore office?"
     answer, source = semantic_answer(question, facts)
     assert answer == "Yes" and "Bengaluru" in source
     assert semantic_answer("Can you work onsite in Pune?", facts)[0] is None
+    assert semantic_answer("Are you able to work from our Bangalore office for the duration of the internship?", facts)[0] is None
     assert semantic_answer("Can you work onsite in Bangalore every weekend?", facts)[0] is None
     facts["Form: Can you work onsite in Bangalore?"] = "No"
     assert semantic_answer(question, facts)[0] is None
@@ -55,7 +56,8 @@ def test_start_window_and_education_options():
              "Degree": "B.Tech", "Branch": "Artificial Intelligence & Data Science",
              "Graduation year": "2027 (expected)"}
     start = "When is the earliest you can join the 3-6-month Internship program?"
-    assert semantic_answer(start, facts, ["Immediate / 30 days", "Later"])[0] == "Immediate / 30 days"
+    assert semantic_answer(start, facts, ["Immediate / 30 days", "Later"])[0] is None
+    assert semantic_answer("Earliest start date", facts, ["Immediate", "Later"])[0] == "Immediate"
     assert semantic_answer(start, facts, ["Later"])[0] is None
     assert semantic_answer(start, facts, ["Immediate", "Immediately"])[0] is None
     assert semantic_answer("When do you expect to graduate?", facts)[0] == "2027"

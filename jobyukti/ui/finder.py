@@ -78,10 +78,10 @@ def role_key(job):
 
 def ranked_jobs(data_dir, jobs):
     profile, _ = read_profile(data_dir)
-    india = st.checkbox("India only (includes remote India)", value=True)
-    fresh = st.checkbox("Internships and entry-level titles", value=True)
-    year = st.checkbox("Graduation year 2027", value=True)
-    school = st.checkbox("Apply explicit institution lists", value=True)
+    india = st.checkbox("Jobs in India", value=True, help="Includes remote jobs open to people in India.")
+    fresh = st.checkbox("Internships & fresher jobs", value=True)
+    year = st.checkbox("Jobs for 2027 graduates", value=True)
+    school = st.checkbox("Hide jobs that exclude my college", value=True)
     institution = confirmed_facts(profile).get("Institution", "")
     results = []
     for job in jobs:

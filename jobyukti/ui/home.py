@@ -2,12 +2,14 @@
 from datetime import date
 
 import streamlit as st
+from jobyukti import assistance_state as sessions
 
-from jobyukti.application_queue import INPUT, READY, UNCLEAR, auto_enabled, summary
+from jobyukti.application_queue import INPUT, READY, UNCLEAR, summary
 from jobyukti.profile.model import confirmed_facts
 from jobyukti.profile.store import read_profile
 from jobyukti.ui.discovery import saved_jobs
 from jobyukti.ui.tracker import needs_confirmation, records
+from jobyukti.ui.wording import display_name
 
 PAGES = {"Home": "home", "Jobs": "work_outline", "Needs my help": "inbox",
          "Applications": "assignment", "Profile": "person", "Settings": "settings"}
@@ -48,7 +50,16 @@ def navigation(directory):
             st.button(name, icon=f":material/{icon}:", type="primary" if name == selected else "secondary",
                       use_container_width=True, on_click=go, args=(name,))
         st.divider()
-        st.caption("Auto-submit is on" if auto_enabled(directory) else "Auto-submit is off")
+        st.caption("Auto-submit is off")
+        if sessions.paused(directory):
+            st.warning("All applications are paused.")
+            if st.button("Allow Continue"):
+                sessions.pause_all(directory, False)
+                st.rerun()
+            st.caption("Each open form waits until you click Continue.")
+        elif st.button("Pause all"):
+            sessions.pause_all(directory)
+            st.rerun()
     return selected
 
 
@@ -77,10 +88,10 @@ def home(directory):
             if needs_confirmation(row):
                 status.badge("Did you apply?", color="orange")
             else:
-                label = {INPUT: "Check answers", READY: "Review form", "Failed": "Check problem"}[row["status"]]
+                label = display_name(row["status"])
                 status.badge(label, color="green")
             button.button("Open", key="open_" + uid, on_click=go, args=("Needs my help", uid))
     if len(pending) > 5:
         st.button("See all pending applications", on_click=go, args=("Needs my help",))
     with st.expander("Today's activity"):
-        st.write("  ·  ".join(f"{label} ({count})" for label, count in counts.items()))
+        st.write("  ·  ".join(f"{display_name(label)} ({count})" for label, count in counts.items()))

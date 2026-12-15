@@ -1,6 +1,7 @@
 """Local editor for candidate facts, preferences and screening answers."""
 
 import base64
+import re
 from copy import deepcopy
 from datetime import date, datetime
 
@@ -14,12 +15,15 @@ from jobyukti.matching.questions import answer_suggestion, canonical
 from jobyukti.matching.form_answers import experience_answer, form_facts, needs_reconfirmation
 from jobyukti.matching.criteria import question_key
 from jobyukti.matching.engine import evaluate, job_requirements
-from jobyukti.profile.model import CONTACT_FIELDS, FACTS, MAX_JSON, MAX_RESUME, PREFERENCES, decode, encode
+from jobyukti.profile.model import CONTACT_FIELDS, FACTS, MAX_JSON, MAX_RESUME, PREFERENCES, WORK_FIELDS, decode, encode
 from jobyukti.profile.store import backup_root, read_profile, save_profile
+from jobyukti.privacy import private_profile
+from jobyukti.profile.model import EMPLOYMENT_FIELDS, PAY_FIELDS, PAY_PERIODS, PAY_ROLES, PAY_TYPES
 
 
 DETAIL_QUESTIONS = {
     **{field: field for field in CONTACT_FIELDS},
+    **{field: field for field in WORK_FIELDS},
     "Previous engineering internship": "Have you completed an engineering, backend or AI internship?",
     "Years of work experience": "How many years of work experience do you have? (Enter a number, including 0.)",
     "Degree": "What degree are you studying for or have you completed?",
@@ -57,9 +61,155 @@ def grouped_questions(jobs, matches):
     return sorted(groups.items(), key=lambda item: (-len(item[1]["jobs"]), item[0]))
 
 
+def work_preferences(profile, revision, save):
+    facts = profile["facts"]
+    verified = form_facts(profile)
+    suggestions = {}
+    for question, field, value in [
+        ("available for a six-month internship", "Available internship duration", "6 months"),
+        ("start date: immediate / as soon as possible", "Availability", "Immediately"),
+        ("available to work full-time", "Available to work full-time", None),
+    ]:
+        answer = verified.get("Requirement: " + question)
+        if field not in facts and (answer == "Yes" or (value is None and answer == "No")):
+            suggestions[field] = (value or answer, question)
+    with st.expander("Work preferences and availability", expanded=not any(k in facts for k in WORK_FIELDS)):
+        st.caption("These apply to matching questions only. Choosing a city does not promise relocation or office attendance.")
+        with st.form(f"work-{revision}", enter_to_submit=False):
+            edits = {}
+            for field in WORK_FIELDS:
+                current = verified.get(field, "")
+                if field in facts and not current:
+                    st.caption(f"Please check your previous answer for {field}: {facts[field]['value']}")
+                if field in ("Willing to relocate", "Available to work full-time"):
+                    values = ["Yes", "No"]
+                    value = st.selectbox(field + "?", values, index=values.index(current) if current in values else None)
+                elif field == "Preferred work types":
+                    values = ["Remote", "Hybrid", "Office"]
+                    value = ", ".join(st.multiselect(field, values, default=[v for v in current.split(", ") if v in values]))
+                elif field == "Preferred work locations":
+                    value = st.text_input("Preferred work locations", current, placeholder="Separate cities with commas").strip()
+                elif field == "Availability":
+                    value = st.text_input("Earliest joining date", current, placeholder="YYYY-MM-DD or Immediately").strip()
+                else:
+                    value = st.text_input("Internship duration in months", re.sub(r" months?$", "", current)).strip()
+                if field in suggestions:
+                    suggestion, reason = suggestions[field]
+                    if st.checkbox(f"Use {suggestion} · You confirmed “{reason}”", key=f"work-suggestion-{field}-{revision}"):
+                        value = value or suggestion
+                if value:
+                    edits[field] = value
+            st.caption("Blank fields stay unchanged. Please confirm availability again after 90 days or once the joining date has passed.")
+            if st.form_submit_button("Confirm and save work details"):
+                changed = deepcopy(profile)
+                for field, value in edits.items():
+                    if field == "Availability":
+                        if value.lower() == "immediately":
+                            value = "Immediately"
+                        else:
+                            try:
+                                start = date.fromisoformat(value)
+                            except ValueError:
+                                raise ValueError("Enter your joining date as YYYY-MM-DD or type Immediately.") from None
+                            if start < date.today():
+                                raise ValueError("Choose today or a future joining date.")
+                            value = start.isoformat()
+                    if field == "Available internship duration":
+                        months = re.fullmatch(r"([1-9]\d?)(?: months?)?", value, re.I)
+                        if not months:
+                            raise ValueError("Enter the number of months you can commit to.")
+                        value = months[1] + (" month" if months[1] == "1" else " months")
+                    if field == "Preferred work locations":
+                        value = ", ".join(dict.fromkeys(v.strip() for v in value.split(",") if v.strip()))
+                        if not value:
+                            raise ValueError("Enter at least one city.")
+                    if value != verified.get(field):
+                        changed["facts"][field] = dict(value=value, source="Work preferences and availability",
+                            confirmed_on=date.today().isoformat(), expires_on=None)
+                if not edits:
+                    st.warning("Enter an answer or choose a suggestion first.")
+                else:
+                    save(changed, "work details")
+
+
+def employment_details(profile, revision, save):
+    facts = profile["facts"]
+    fields = EMPLOYMENT_FIELDS + PAY_FIELDS
+    stale = {k for k in fields if k in facts and needs_reconfirmation(k, facts[k])}
+    with st.expander("Employment and pay", expanded=bool(stale)):
+        st.caption("Leave anything you don't want to share blank. Check changing details every 90 days.")
+        with st.form(f"employment-{revision}", enter_to_submit=False):
+            def choose(label, options, old):
+                return st.selectbox(label, options, index=options.index(old) if old in options else None)
+
+            edits, remove, renew = {}, set(), set()
+            for field in fields:
+                old = facts.get(field, {})
+                value = old.get("value", "")
+                if field == "Employment status":
+                    edits[field] = dict(value=choose(field, ("Employed", "Not employed", "Self-employed",
+                                                             "Intern", "Student", "Not applicable"), value))
+                elif field in PAY_FIELDS:
+                    st.markdown(f"**{field} (optional)**")
+                    st.caption("Used only when the type of pay, role, currency and time period match.")
+                    left, right = st.columns(2)
+                    with left:
+                        amount = st.text_input(field + " amount", value, placeholder="Numbers only").strip()
+                        role = choose(field + " role type", PAY_ROLES, old.get("role"))
+                        basis = choose(field + " type", PAY_TYPES, old.get("basis"))
+                    with right:
+                        currency = st.text_input(field + " currency", old.get("currency", ""),
+                                                 placeholder="INR, USD, EUR…", max_chars=3).strip().upper()
+                        period = choose(field + " period", PAY_PERIODS, old.get("period"))
+                    edits[field] = dict(value=amount, role=role, basis=basis, currency=currency, period=period)
+                else:
+                    hint = "Days, e.g. 30, or Not applicable" if field == "Notice period" else "Leave blank to skip"
+                    text = st.text_input(field, value, placeholder=hint).strip()
+                    if field == "Notice period" and text.isascii() and text.isdigit():
+                        text += " days"
+                    edits[field] = dict(value=text)
+                if field in stale and st.checkbox(f"Confirm {field.lower()} again"):
+                    renew.add(field)
+                if old and st.checkbox(f"Remove {field.lower()}"):
+                    remove.add(field)
+            confirm = st.checkbox("I confirm the employment and pay details I changed.")
+            if st.form_submit_button("Save employment details"):
+                if not confirm:
+                    st.warning("Confirm your changes before saving.")
+                    return
+                updated = deepcopy(profile)
+                for key, edit in edits.items():
+                    if key in remove:
+                        updated["facts"].pop(key, None)
+                        continue
+                    if not any(edit.values()):
+                        continue
+                    if not all(edit.values()):
+                        st.warning(f"Complete {key.lower()} or clear all its fields.")
+                        return
+                    if key == "Notice period" and not re.fullmatch(r"\d+\s+days?|not applicable", edit["value"], re.I):
+                        st.warning("Enter your notice period in days or type Not applicable.")
+                        return
+                    if key in PAY_FIELDS and (not re.fullmatch(r"[0-9]+(?:\.[0-9]{1,2})?", edit["value"])
+                                              or not re.fullmatch(r"[A-Z]{3}", edit["currency"])):
+                        st.warning("Use a number for pay and a three-letter currency code, such as INR.")
+                        return
+                    if key in renew or any(facts.get(key, {}).get(k) != v for k, v in edit.items()):
+                        updated["facts"][key] = dict(**edit, source="Employment and pay",
+                                                     confirmed_on=date.today().isoformat(), expires_on=None)
+                if updated == profile:
+                    st.info("No changes to save. Use Remove to clear a saved detail.")
+                    return
+                save(updated, "employment details")
+
+
 def render_profile(data_dir):
     st.header("Profile")
     profile, revision = read_profile(data_dir)
+    if private_profile(profile):
+        st.warning("An older profile contains a private question. Saving and exporting are paused. "
+                   "The original file is unchanged. Check it before continuing.")
+        return
     if notice := st.session_state.get("profile_notice"):
         st.success(notice)
     if st.button("Reload saved profile"):
@@ -80,12 +230,14 @@ def render_profile(data_dir):
         ["About me", "Jobs I want", "Application questions", "My resume", "Backups"])
     with facts:
         verified = form_facts(profile)
+        work_preferences(profile, revision, save)
+        employment_details(profile, revision, save)
         stale = [k for k, f in profile["facts"].items() if needs_reconfirmation(k, f)]
         if stale:
-            st.warning("Please reconfirm these experience answers. JobYukti checks them every 90 days.")
+            st.warning("Please check these answers before using them again.")
             for key in stale:
                 st.text(DETAIL_QUESTIONS.get(key, key) + " · " + profile["facts"][key]["value"])
-            st.caption("Use the experience form below or open Application questions to review saved answers.")
+            st.caption("Update work details above or check your saved answers below.")
         pending = [name for name in CONTACT_FIELDS if name not in verified and name in profile["facts"]]
         with st.expander("Contact details for applications", expanded=bool(pending)):
             st.caption("Check each value. Only confirmed details can fill employer forms. Leave unused fields blank.")
@@ -95,7 +247,7 @@ def render_profile(data_dir):
                     old = profile["facts"].get(name, {}).get("value", "")
                     state = "Confirmed" if name in verified else "Awaiting confirmation" if old else "Empty"
                     inputs[name] = st.text_input(name, old, help=state).strip()
-                if st.form_submit_button("Confirm and save contact details"):
+                if st.form_submit_button("Save details"):
                     contacts = deepcopy(profile)
                     for name, value in inputs.items():
                         if not value or value == verified.get(name):
@@ -150,9 +302,9 @@ def render_profile(data_dir):
         if profile["facts"]:
             with st.expander("Saved details and confirmation dates"):
                 st.table([{"Question": DETAIL_QUESTIONS.get(name, questions.get(name, name)), "Your answer": fact["value"], "How you know": fact["source"],
-                           "Confirmed on": fact["confirmed_on"] or "Unconfirmed",
-                           "Expires on": fact["expires_on"] or "—",
-                           "Available for matching": name in verified}
+                           "Confirmed on": fact.get("confirmed_on") or "Unconfirmed",
+                           "Expires on": fact.get("expires_on") or "—",
+                           "Can fill forms": name in verified}
                           for name, fact in profile["facts"].items()])
         # Keep both answers in one stable form. Switching the old question selector
         # discarded the previous form's unsent browser inputs.
@@ -164,7 +316,6 @@ def render_profile(data_dir):
             internship = st.selectbox(DETAIL_QUESTIONS[fields[1]], choices,
                                       index=choices.index(previous[1]) if previous[1] in choices else 0)
             if st.form_submit_button("Confirm and save experience answers"):
-                import re
                 if years.strip() and not re.fullmatch(r"\d+(?:\.\d+)?", years.strip()):
                     raise ValueError("Enter a nonnegative number of years.")
                 for key, value in zip(fields, [years.strip(), internship]):
@@ -174,7 +325,7 @@ def render_profile(data_dir):
                 if not years.strip() and not internship:
                     raise ValueError("Enter an experience answer before saving.")
                 save(updated, ", ".join(v for v in (years.strip(), internship) if v))
-        field = st.selectbox("Choose a question", [k for k in FACTS if k not in fields], format_func=DETAIL_QUESTIONS.__getitem__)
+        field = st.selectbox("Choose a question", [k for k in FACTS if k not in fields + WORK_FIELDS + EMPLOYMENT_FIELDS + PAY_FIELDS], format_func=DETAIL_QUESTIONS.__getitem__)
         label = DETAIL_QUESTIONS[field]
         if jobs and st.checkbox("Answer a requirement from a saved job", key="review_saved_requirements"):
             saved = profile["facts"]
@@ -197,7 +348,7 @@ def render_profile(data_dir):
                 value = st.selectbox(label, options, index=options.index(fact["value"]) if fact.get("value") in options else 0)
             else:
                 value = st.text_area(label, fact.get("value", ""), help="Leave this blank and save to remove this detail.")
-            source = st.text_input("How do you know this?", fact.get("source", "From memory"),
+            source = st.text_input("Where did this information come from?", fact.get("source", "From memory"),
                                    help="For example, from memory or from your degree certificate.")
             expiry = st.date_input("Valid until (optional)", value=fact.get("expires_on"))
             confirm = st.checkbox("I confirm these details are correct.")
@@ -223,6 +374,7 @@ def render_profile(data_dir):
             save(updated)
 
     with answers:
+        st.caption("Enter passwords, verification codes and assessment answers only on the company website.")
         choices = {k: v for k, v in profile["facts"].items() if k.startswith("Choice: ")}
         if choices:
             with st.expander("Saved selections"):
@@ -239,7 +391,7 @@ def render_profile(data_dir):
                 if st.button("Confirm this is still correct", key="reconfirm-" + key):
                     changed = deepcopy(profile)
                     changed["facts"][key].update(confirmed_on=date.today().isoformat(), expires_on=None)
-                    save(changed, "experience confirmed")
+                    save(changed, "answer confirmed")
         existing = st.selectbox("Choose an application question", [None, *profile["answers"]],
                                 format_func=lambda q: q or "Add a question")
         if existing and experience_answer("Form: " + existing) and "Form: " + existing not in verified:
@@ -280,15 +432,16 @@ def render_profile(data_dir):
                                         "content": base64.b64encode(upload.getvalue()).decode("ascii")}})
 
     with transfer:
-        st.download_button("Export profile and answers (JSON)", encode(profile),
+        st.download_button("Download a profile backup", encode(profile),
                            file_name="jobyukti-profile.json", mime="application/json")
         st.caption("Exports include all saved details, preferences, answers and the attached resume. "
                    "Use encrypted storage for any copy taken off this device.")
-        upload = st.file_uploader("Import profile JSON", type=["json"], key=f"import-{revision}")
+        upload = st.file_uploader("Choose a profile backup", type=["json"], key=f"import-{revision}")
         replace = st.checkbox("I trust the recorded confirmations and want to replace my saved profile.",
                               key=f"replace-{revision}")
         if st.button("Import profile", disabled=upload is None or not replace):
             if upload.size > MAX_JSON:
                 raise ValueError("Profile exceeds 8 MiB.")
             save(decode(upload.getvalue()))
-        st.caption(f"Automatic local backups: {backup_root(data_dir)}")
+        with st.expander("Where backups are saved"):
+            st.text(str(backup_root(data_dir)))

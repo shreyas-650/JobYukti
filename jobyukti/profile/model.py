@@ -3,13 +3,22 @@
 import base64
 import binascii
 import json
+import re
+from jobyukti.privacy import check_profile, private_kind
 from datetime import date
 
 CONTACT_FIELDS = ("First name", "Last name", "Full name", "Email", "Country", "Phone",
                   "LinkedIn URL", "GitHub URL", "Portfolio URL", "LeetCode URL", "GeeksforGeeks URL")
-FACTS = ("Degree", "Branch", "Institution", "Graduation year", "Skills", "Experience", "Availability",
-         "Available internship duration", "Academic results", "Work authorization", "Years of work experience",
-         "Previous engineering internship", *CONTACT_FIELDS)
+WORK_FIELDS = ("Preferred work locations", "Willing to relocate", "Preferred work types",
+               "Availability", "Available internship duration", "Available to work full-time")
+EMPLOYMENT_FIELDS = ("Current employer", "Current job title", "Employment status", "Notice period")
+PAY_FIELDS = ("Current pay", "Expected pay")
+PAY_ROLES = ("Internship", "Full-time", "Part-time", "Contract")
+PAY_PERIODS = ("Monthly", "Yearly")
+PAY_TYPES = ("Salary", "CTC", "Stipend")
+FACTS = ("Degree", "Branch", "Institution", "Graduation year", "Skills", "Experience", *WORK_FIELDS,
+         "Academic results", "Work authorization", "Years of work experience",
+         "Previous engineering internship", *CONTACT_FIELDS, *EMPLOYMENT_FIELDS, *PAY_FIELDS)
 PREFERENCES = ("Preferred roles", "Locations", "Internship duration", "Stipend / salary",
                "Excluded employers")
 MAX_RESUME = 5 * 1024 * 1024
@@ -49,9 +58,17 @@ def validate(profile):
         allowed = {"value", "source", "confirmed_on", "expires_on"}
         if selection:
             allowed.update(("options", "selected", "multiple"))
+        if field in PAY_FIELDS:
+            allowed.update(("role", "currency", "period", "basis"))
         _require((field in FACTS or field.startswith(("Requirement: ", "Form: ")) or selection) and isinstance(fact, dict)
                  and fact.keys() <= allowed and allowed - {"confirmed_on", "expires_on"} <= fact.keys()
                  and _text(fact["value"]) and _text(fact["source"]), "Invalid fact or source.")
+        if field in PAY_FIELDS:
+            _require(fact["role"] in PAY_ROLES and fact["period"] in PAY_PERIODS
+                     and fact["basis"] in PAY_TYPES and _text(fact["currency"])
+                     and re.fullmatch(r"[A-Z]{3}", fact["currency"])
+                     and re.fullmatch(r"[0-9]+(?:\.[0-9]{1,2})?", fact["value"]),
+                     "Check the amount, role type, currency and pay period.")
         if selection:
             options, selected = fact["options"], fact["selected"]
             _require(isinstance(options, list) and isinstance(selected, list) and selected
@@ -82,7 +99,9 @@ def validate(profile):
 
 
 def encode(profile):
-    raw = json.dumps(validate(profile), ensure_ascii=False, sort_keys=True, indent=2).encode()
+    validate(profile)
+    check_profile(profile)
+    raw = json.dumps(profile, ensure_ascii=False, sort_keys=True, indent=2).encode()
     _require(len(raw) <= MAX_JSON, "Profile exceeds 8 MiB.")
     return raw
 
@@ -102,5 +121,6 @@ def decode(raw):
 def confirmed_facts(profile, today=None):
     today = today or date.today()
     return {field: fact["value"] for field, fact in profile["facts"].items()
-            if fact.get("confirmed_on") and _day(fact["confirmed_on"]) <= today
+            if not private_kind(field, *fact.get("options", []))
+            and fact.get("confirmed_on") and _day(fact["confirmed_on"]) <= today
             and (not fact.get("expires_on") or _day(fact["expires_on"]) >= today)}

@@ -1,18 +1,22 @@
 """Durable review and one-shot submission using the tracker's company/role lock."""
 import json
 import re
+from datetime import datetime, timezone
+from PIL import Image, ImageDraw
 from uuid import uuid4
 
 from playwright.sync_api import Error as BrowserError
 
 from jobyukti.application_forms import (HostedForm, browser_page, fingerprint, challenge, preview_field,
-                                       option_labels, protected_field)
-from jobyukti.matching.form_answers import CHOICES, manual_only
+                                       is_letter, option_labels, protected_field, validate_letter)
+from jobyukti.matching.form_answers import CHOICES, manual_only, neutral_start
 from jobyukti.discovery.store import read
 from jobyukti.matching.review import allowed_by_posting, early_career
 from jobyukti.profile.model import confirmed_facts
 from jobyukti.profile.store import read_profile
 from jobyukti.storage import file_lock
+from jobyukti.assistance_state import require_running, status as assistance_status
+from jobyukti.privacy import private_kind
 from jobyukti.ui.finder import in_india
 from jobyukti.ui.tracker import APPLIED, UNCLEAR, key, locked, records, today, update_records
 
@@ -43,11 +47,39 @@ def review_fields(row):
         if (f["kind"] == "combobox" and not f.get("options") and not f.get("source")
                 and not f.get("options_checked") and f["required"]):
             f["legacy"] = True
+        if (f["kind"] in {"text", "textarea"} and not f.get("work_context")
+                and neutral_start(f["label"]) and not protected_field(f)):
+            f.pop("manual", None)
         if (not f["label"] or protected_field(f)
                 or manual_only(f["label"], option_labels(f), row.get("company", "") if f["kind"] in CHOICES else "")):
             f["manual"] = True
         result.append(f)
     return result
+
+
+def scoped_letter(row, job):
+    if row.get("listing") == job["_key"] and row.get("url") == job["url"]:
+        return row.get("letter")
+
+
+def save_letter(directory, jobs, job, version, letter):
+    """Keep the user's reviewed letter with this posting only. Recheck before use."""
+    row = records(directory, jobs)[key(job)]
+    if row.get("listing") != job["_key"] or row["url"] != job["url"]:
+        raise ValueError("Check the job again before adding a letter.")
+    fields = [f for f in row.get("fields", []) if is_letter(f)]
+    if letter and (len(fields) != 1 or fields[0].get("manual") or protected_field(fields[0])
+                   or letter["mode"] not in fields[0].get("letter_modes", ())):
+        raise ValueError("Check which cover letter formats the employer accepts.")
+    if letter:
+        validate_letter(letter, fields[0].get("letter_types", []), read_profile(directory)[0])
+    for field in fields:
+        field.update(value=None, source="")
+        for name in ("failed_answer", "digest", "uploaded", "upload_index"):
+            field.pop(name, None)
+    return update(directory, jobs, job, version, dict(
+        letter=letter, fields=row.get("fields", []), status=INPUT, reason="Update the cover letter preview.",
+        screenshot="", signature="", letter_changed=True))
 
 
 def review_previews(rows, profile, revision):
@@ -59,13 +91,14 @@ def review_previews(rows, profile, revision):
             continue
         raw = review_fields(row)
         revoke = row.get("status") == READY and needs_private_review(row)
-        refreshed = revoke or row.get("revision") != revision or any(f.get("legacy") for f in raw)
-        fields = [preview_field(f, profile, refreshed) for f in raw]
+        refreshed = (revoke or row.get("letter_changed") or row.get("revision") != revision
+                     or row.get("preview_failed", False) or any(f.get("legacy") for f in raw))
+        fields = [preview_field(f, profile, refreshed, row.get("letter")) for f in raw]
         # Expiry or newly recognized wording can change a draft without a profile edit.
         if not refreshed and any(not old.get("failed_answer") and old.get("value") != new["value"]
                                  for old, new in zip(raw, fields)):
             refreshed = True
-            fields = [preview_field(f, profile, True) for f in raw]
+            fields = [preview_field(f, profile, True, row.get("letter")) for f in raw]
         preview = dict(row, fields=fields, refreshed=refreshed)
         if revoke:
             preview.update(status=INPUT, reason="Prepare again. Answer personal questions on the employer form.")
@@ -138,6 +171,8 @@ def fresh_job(directory, job):
 
 
 def editable(row):
+    if row.get("status") == "Skipped" and "undo" in row:
+        raise ValueError("Undo Skip before preparing this application.")
     if locked(row):
         raise ValueError("An application or submission attempt is already recorded for this company and role.")
 
@@ -166,19 +201,42 @@ def update(directory, jobs, job, version, changes):
     return update_records(directory, jobs, change)
 
 
-def snapshot(page, directory):
+def snapshot(page, directory, *, receipt=None, form=None):
+    """Record only a local summary. Never capture employer pixels, user text or a URL query."""
     folder = directory / "application-proofs"
     folder.mkdir(mode=0o700, exist_ok=True)
     path = folder / (uuid4().hex + ".png")
-    page.screenshot(path=path, full_page=True, timeout=8000)
+    lines = ["JobYukti  /  " + datetime.now(timezone.utc).isoformat(timespec="seconds")]
+    if form:
+        lines.append(f"{form.platform}   /   Posting {form.job.get('posting_id', '')}")
+    if receipt is None:
+        fields = form.fields if form else []
+        lines.extend(["Application preview - nothing sent", f"{sum(bool(f.get('source')) for f in fields)} of "
+                      f"{len(fields)} fields filled. See View filled details for your answers."])
+    else:
+        lines.append("Employer confirmation detected" if receipt else "No verified receipt. Check before applying again.")
+        if form:
+            lines.append("Employer accepted request: " + ("yes" if form.accepted else "unconfirmed"))
+    image = Image.new("RGB", (680, 155), "white")
+    ImageDraw.Draw(image).multiline_text((18, 18), "\n".join(lines), fill="#132e3b", spacing=12)
+    image.save(path)
     return str(path.relative_to(directory))
 
 
-def prepare(directory, jobs, job, *, open_page=browser_page):
+def prepare(directory, jobs, job, *, open_page=browser_page, form_url=None, expected_version=None):
+    require_running(directory)
     old = records(directory, jobs).get(key(job), {})
+    if expected_version is not None and expected_version != old.get("version"):
+        raise ValueError("Review changed. Reopen this job to see your latest changes.")
+    if old.get("letter") and not scoped_letter(old, job):
+        raise ValueError("Check your saved cover letter. It belongs to another posting.")
     editable(old)
     profile, revision = read_profile(directory)
-    changes = dict(status=INPUT, fields=[], screenshot="", reason="", revision=revision, signature="")
+    changes = dict(status=INPUT, fields=[], screenshot="", reason="", revision=revision,
+                   signature="", form_url="", preview_failed=False, assisted_url=form_url or "")
+    letter = scoped_letter(old, job)
+    if "letter" in old:
+        changes.update(letter=letter, letter_changed=False)
     opened = False
     try:
         job = fresh_job(directory, job)
@@ -186,28 +244,39 @@ def prepare(directory, jobs, job, *, open_page=browser_page):
             opened = True
             form = None
             try:
-                form = HostedForm(page, job)
-                fields = form.prepare(profile)
-                changes.update(fields=fields, signature=fingerprint(fields))
+                form = HostedForm(page, job, form_url=form_url)
+                form.check_active = lambda: require_running(directory)
+                fields = form.prepare(profile, letter=letter)
+                changes.update(fields=fields, signature=fingerprint(fields), form_url=form.url)
                 if any(field["required"] and field.get("manual") for field in fields):
                     changes["reason"] = "Answer the remaining questions yourself on the employer form."
                 elif any(field["required"] and not field["source"] for field in fields):
-                    changes["reason"] = "Confirm the unanswered fields in My profile, then prepare again."
+                    changes["reason"] = "Answer the remaining questions here or on the company website."
                 elif not form.verify_values():
                     changes["reason"] = "Check the fields JobYukti could not verify on the employer form."
                 else:
                     changes["status"] = READY
             finally:
                 if form is not None:
-                    changes["fields"] = form.fields
-                changes["screenshot"] = snapshot(page, directory)
+                    changes["fields"] = [f for f in form.fields if not private_kind(
+                        f["label"], f["kind"], f.get("name"), *option_labels(f))]
+                changes["screenshot"] = snapshot(page, directory, form=form)
     except (ValueError, BrowserError, OSError) as exc:
+        changes["preview_failed"] = True
+        if old.get("fields") and old.get("url") == job["url"]:
+            changes.update(fields=old["fields"], screenshot="", signature="", form_url="",
+                           letter_changed=bool(old.get("letter_changed")))
         changes.update(status="Failed" if isinstance(exc, OSError) or (not opened and isinstance(exc, BrowserError)) else INPUT,
-                       reason=str(exc).splitlines()[0][:240])
+                       reason="Check the separate transfer of your resume." if "separate transfer" in str(exc)
+                       else "Please check the employer form in a browser.")
+    require_running(directory)
     return update(directory, jobs, job, old.get("version"), changes)
 
 
 def approve(directory, jobs, job, version, *, automatic=False, open_page=browser_page):
+    require_running(directory)
+    if automatic:
+        raise ValueError("Auto-submit is off. Review this application yourself.")
     row = records(directory, jobs).get(key(job), {})
     editable(row)
     if (row.get("version") != version or row.get("status") != READY or not row.get("signature")
@@ -217,21 +286,23 @@ def approve(directory, jobs, job, version, *, automatic=False, open_page=browser
         raise ValueError("Select the posting shown in the saved preview.")
     profile, revision = read_profile(directory)
     if row["revision"] != revision:
-        return update(directory, jobs, job, version, dict(status=INPUT, reason="Profile changed. Prepare again."))
+        return update(directory, jobs, job, version, dict(status=INPUT, signature="", screenshot="",
+                                                       reason="Profile changed. Review your new preview."))
     token = uuid4().hex
     attempted = False
     proof = ""
 
     def check_before_send(rows):
+        require_running(directory)
+        if assistance_status(directory, key(job)):
+            raise ValueError("Please close the assisted window and return to review.")
         current = rows[key(job)]
         editable(current)
         if current.get("version") != version or current["status"] != READY or needs_private_review(current):
             raise ValueError("This review has changed.")
-        latest = fresh_job(directory, job)
+        fresh_job(directory, job)
         if read_profile(directory)[1] != revision:
             raise ValueError("Profile changed. Prepare again.")
-        if automatic and (not auto_enabled(directory) or not auto_fit(latest, profile)):
-            raise ValueError("Auto-submit is off or the job needs your review.")
         if used_today(rows) >= LIMIT:
             raise ValueError("Daily limit reached.")
 
@@ -246,26 +317,29 @@ def approve(directory, jobs, job, version, *, automatic=False, open_page=browser
 
     try:
         with open_page() as page:
-            form = HostedForm(page, fresh_job(directory, job))
-            fields = form.prepare(profile)
+            form = HostedForm(page, fresh_job(directory, job), form_url=row.get("form_url"))
+            form.check_active = lambda: require_running(directory)
+            fields = form.prepare(profile, letter=scoped_letter(row, job))
             if fingerprint(fields) != row["signature"]:
-                return update(directory, jobs, job, version, dict(status=INPUT, reason="Form changed. Prepare again."))
+                return update(directory, jobs, job, version, dict(status=INPUT, signature="", screenshot="",
+                                                               reason="The form changed. Review your new preview."))
             if challenge(page) or form.blocked_write or not form.verify_values() or not form.button.is_enabled() or not form.form.evaluate("f => f.checkValidity()"):
                 return update(directory, jobs, job, version, dict(status=INPUT, reason="The form still needs input."))
             check_before_send(records(directory, jobs))
             form.before_send = before_send
+            success = False
             try:
                 success = form.submit()
             finally:
                 if attempted:
-                    proof = snapshot(page, directory)
+                    proof = snapshot(page, directory, receipt=success, form=form)
             if not attempted:
                 return update(directory, jobs, job, version, dict(status=INPUT, reason="The form was not sent."))
     except (OSError, ValueError, BrowserError) as exc:
         if not attempted:
             if isinstance(exc, ValueError) and str(exc) in {"Daily limit reached.", "Auto-submit is off or the job needs your review."}:
                 raise
-            return update(directory, jobs, job, version, dict(status=INPUT, reason=str(exc).splitlines()[0][:240]))
+            return update(directory, jobs, job, version, dict(status=INPUT, reason="Check your form before continuing."))
         success = False
 
     def finish(rows):
@@ -281,6 +355,7 @@ def approve(directory, jobs, job, version, *, automatic=False, open_page=browser
 
 
 def auto_next(directory, jobs):
+    """Legacy callers can prepare a draft only, even with an older enabled setting."""
     if not auto_enabled(directory):
         return
     rows = records(directory, jobs)
@@ -292,18 +367,10 @@ def auto_next(directory, jobs):
         if previous and (locked(previous) or needs_private_review(previous)):
             continue
         if previous and previous.get("status") != "Saved":
-            if (previous.get("status") == READY and auto_fit(job, profile) and previous.get("listing") == job["_key"]
-                    and used_today(rows) < LIMIT):
-                row = previous if previous.get("signature") else prepare(directory, jobs, job)
-                if row["status"] == READY:
-                    approve(directory, jobs, job, row["version"], automatic=True)
-                return
             continue
         if not auto_fit(job, profile) or used_today(rows) >= LIMIT:
             update(directory, jobs, job, (previous or {}).get("version"), dict(status=READY, signature="", fields=[],
                    reason="Manual review needed for the hard filters or daily limit."))
             return
-        row = prepare(directory, jobs, job)
-        if row["status"] == READY:
-            approve(directory, jobs, job, row["version"], automatic=True)
+        prepare(directory, jobs, job)
         return

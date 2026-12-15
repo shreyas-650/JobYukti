@@ -4,7 +4,9 @@ from datetime import date
 from decimal import Decimal
 from urllib.parse import urlsplit
 
-from jobyukti.profile.model import CONTACT_FIELDS, confirmed_facts
+from jobyukti.profile.model import CONTACT_FIELDS, WORK_FIELDS, confirmed_facts
+from jobyukti.matching.employment import detail
+from jobyukti.privacy import private_kind
 
 
 _CONTACT_ALIASES = {
@@ -14,6 +16,8 @@ _CONTACT_ALIASES = {
     "Email": ("email address", "e-mail", "e-mail address", "personal email", "personal email address"),
     "Phone": ("phone number", "mobile", "mobile number", "mobile phone", "mobile phone number", "contact number"),
     "Portfolio URL": ("portfolio", "portfolio link", "portfolio website", "website", "website url",
+                      "portfolio or personal website url", "portfolio or personal website",
+                      "personal website or portfolio", "personal website or portfolio url",
                       "website link", "personal website", "personal website url", "personal website link",
                       "personal site", "personal portfolio", "personal portfolio url", "portfolio website url",
                       "website / portfolio", "portfolio / website", "website or portfolio", "portfolio or website"),
@@ -57,7 +61,7 @@ _SENSITIVE = re.compile(
     r"confirm|i verify|pledge|promise|undertake|compliance|opt in|subscribe|conflict of interest|non compete|"
     r"accurate (?:and|to)|true and (?:correct|complete)|under penalty|i understand|i hereby|"
     r"i (?:have )?(?:read|reviewed|affirm)|give my permission|by (?:applying|submitting|checking)|"
-    r"criminal|convict\w*|export control|sanctions|social security|ssn|passport|government id)\b",
+    r"criminal|convict\w*|export control|deemed export|sanctions|social security|ssn|passport|government id)\b",
     re.I)
 _PERSONAL_OPTION = re.compile(
     r"^(?:white|black|other race|straight|two or more races|multiracial|prefer not to say|"
@@ -70,6 +74,8 @@ _COMPANY = re.compile(
 
 def sensitive_question(label, options=(), section=""):
     """Classify each source independently so a heading cannot become part of an answer key."""
+    if private_kind(label, section, *options):
+        return True
     for item in (section, label, *options):
         text = re.sub(r"[\s_‐‑–—-]+", " ", re.sub(r"([a-z])([A-Z])", r"\1 \2", item)).strip(" .:*?").casefold()
         age_text = re.sub(r"\d+\s*\+?\s*(?:months?|mos?|weeks?|years? of experience)\b", "", text)
@@ -81,8 +87,11 @@ def sensitive_question(label, options=(), section=""):
 
 
 def manual_only(label, options=(), employer="", section=""):
+    if neutral_start(label):
+        label = "Start date"
     text = " ".join([label, *options])
-    return bool(sensitive_question(label, options, section) or _COMPANY.search(text)
+    return bool(sensitive_question(label, options, section)
+                or _COMPANY.search(" ".join(options) if detail(wording(label)) == "Current employer" else text)
                 or re.search(r"\bus\b", text) or (employer and re.search(
                     r"(?<!\w)" + re.escape(employer) + r"(?!\w)", text, re.I)))
 
@@ -118,9 +127,21 @@ def experience_answer(key):
 
 
 def needs_reconfirmation(key, fact, today=None):
-    if not experience_answer(key):
+    label = key.split(": ", 1)[-1]
+    work = key in WORK_FIELDS or (key.startswith(("Choice: ", "Form: ", "Requirement: ")) and (
+        intent(label) in WORK_FIELDS or re.search(
+            r"\b(?:available|availability|relocate|joining|start date|can you (?:join|start|work)|onsite|work from|internship duration)\b",
+            wording(label))))
+    if not work and not experience_answer(key) and not detail(wording(label)):
         return False
     day = today or date.today()
+    if work and intent(label) == "Availability":
+        try:
+            if date.fromisoformat(fact["value"]) < day:
+                return True
+        except ValueError:
+            if wording(fact["value"]) not in {"immediately", "immediate", "as soon as possible"}:
+                return True
     stamp = fact.get("confirmed_on")
     return (not stamp or (day - date.fromisoformat(stamp)).days >= 90
             or bool(fact.get("expires_on") and date.fromisoformat(fact["expires_on"]) < day))
@@ -138,6 +159,8 @@ def experience_scope(label):
     text = re.sub(r"\bmachine learning\b", "ml", text)
     if "experience" not in text:
         return None
+    if re.fullmatch(r"(?:overall|total) (?:years|months) of (?:work |professional )?experience", text):
+        return "total"
     text = re.sub(r"^how (?:much|many (?:years|months)(?: of)?) |^(?:number of )?(?:years|months) of ", "", text)
     text = re.sub(r"\s+do you have\b", "", text)
     text = re.sub(r"\s+\(in (?:months|years)\)$", "", text)
@@ -238,30 +261,131 @@ def contact_field(label):
     return _CONTACT_NAMES.get(re.sub(r"\s*/\s*", " / ", name))
 
 
+def neutral_start(label):
+    return bool(re.fullmatch(r"(?:if you join (?:our company|us),? )?"
+                             r"(?:what is |what's )?your (?:earliest |available )?start date", wording(label)))
+
+
+def portfolio_or_github(label):
+    return bool(re.fullmatch(
+        r"(?:(?:please )?(?:share|provide|attach) (?:your )?|do you have (?:a )?)?"
+        r"(?:portfolio (?:or|/) github|github (?:or|/) portfolio)"
+        r"(?: (?:url|link)|\?? if yes,? (?:please )?(?:attach|provide|share) (?:the |a )?link(?: below)?)?",
+        wording(label))) and not re.fullmatch(r"do you have [^?]+", wording(label))
+
+
+def education_key(label):
+    text = re.sub(r"^(?:please )?(?:enter |select |provide |what is )?(?:the |your )?", "", wording(label))
+    if re.fullmatch(r"(?:name of (?:the )?)?(?:current )?(?:college or university|school|college|university|institution)"
+                    r"(?: name)?(?: that you attend| you are currently attending| you are currently graduating from)?"
+                    r"|which (?:school|college|university) do you attend", text):
+        return "Institution"
+    if text in {"degree", "current degree", "current degree program", "degree type", "degree name",
+                "level of education completed once you've graduated", "what degree are you currently pursuing",
+                "if you are enrolled in university, what degree are you currently pursuing"}:
+        return "Degree"
+    if text in {"discipline", "major", "field of study", "branch", "branch of study", "academic discipline"}:
+        return "Branch"
+    if re.fullmatch(r"(?:degree )?program you are graduating from(?: \(e\.g\.,? [^()]+\))?", text):
+        return "Degree + Branch"
+    return None
+
+
+def education_answer(label, key, facts, options, kind):
+    def standard(value):
+        return " ".join(wording(value).replace("&", " and ").replace(".", "").split())
+
+    parts = key.split(" + ")
+    if not all(facts.get(k) for k in parts) or kind not in {"text", "textarea", "combobox", "select", "radio"}:
+        return None, ""
+    value = " in ".join(facts[k] for k in parts)
+    if re.search(r"pursuing|enrolled|currently|attend|graduat|current degree", wording(label)):
+        year = re.fullmatch(r"(20\d\d) \(expected\)", facts.get("Graduation year", ""), re.I)
+        if not year or int(year[1]) < date.today().year:
+            return None, ""
+    if kind in CHOICES:
+        names = {standard(value)}
+        if key == "Degree" and standard(value) in {"btech", "b tech", "bachelor of technology"}:
+            names.update({"btech", "b tech", "bachelor of technology", "bachelor", "bachelor's", "bachelor's degree"})
+        matches = [o for o in options if standard(o) in names]
+        if len(matches) != 1:
+            return None, ""
+        value = matches[0]
+    return value, "profile.json → " + key
+
+
 def intent(text):
     text = wording(clean_saved_label(text))
+    if re.fullmatch(r"(?:what is your |what's your |your )?current location", text):
+        return "current location"
     if contact := contact_field(text):
         return contact
     if text in {"preferred first name", "preferred given name", "your preferred first name"}:
         return "Preferred first name"
-    if re.fullmatch(r"(?:(?:can you|are you (?:able|available) to|available to) work |available for )full[ -]time", text):
+    if re.fullmatch(r"(?:(?:can you|are you (?:able|available) to|available to) work |(?:are you )?available (?:for )?)full[ -]time(?: work)?", text):
         return "Available to work full-time"
+    if re.fullmatch(r"(?:(?:are you |would you be )?(?:open|willing|able) to relocate|can you relocate|(?:are you |would you be )?open to relocation)", text):
+        return "Willing to relocate"
+    if re.fullmatch(r"(?:(?:what (?:is|are) )?(?:your )?preferred (?:work |job )?(?:locations?|cities|city)|where (?:would you like|do you prefer) to work)", text):
+        return "Preferred work locations"
+    if re.fullmatch(r"(?:(?:what (?:is|are) )?(?:your )?preferred work (?:types?|modes?|arrangements?|setup)|which work mode do you prefer)", text):
+        return "Preferred work types"
+    if re.fullmatch(r"(?:(?:available )?internship duration(?: \(?(?:in )?months\)?)?|"
+                    r"(?:how long|how many months) (?:can you|are you available to) "
+                    r"(?:work as an intern|intern|commit to (?:the|this|an) internship)|"
+                    r"how many months are you available for (?:an |the |this )?internship)", text):
+        return "Available internship duration"
     office = re.fullmatch(r"(?:available for onsite work in |(?:can you|are you able to) work "
-                          r"(?:onsite in |from (?:our |the )?))([a-z]+)(?: office)?"
-                          r"(?: (?:for the duration of|throughout) the internship)?", text)
+                          r"(?:onsite in |from (?:our |the )?))([a-z]+)(?: office)?", text)
     if office:
         return "onsite " + office[1]
-    if re.fullmatch(r"(?:when (?:is the earliest you can|can you) (?:join|start)"
-                    r"(?: (?:the |this )?(?:\d+(?:[-–]\d+)?[- ]month )?internship(?: program)?)?"
-                    r"|(?:earliest|expected) (?:joining|start) date)", text):
-        return "start date"
+    if neutral_start(text) or re.fullmatch(r"(?:availability|when (?:is the earliest you can|can you|are you available to|would you be able to) (?:join|start)(?: work)?"
+                    r"|(?:what is your |your )?(?:earliest |expected )?(?:joining|start) date)", text):
+        return "Availability"
     if re.fullmatch(r"(?:what is your |what's your )?(?:highest |current )?"
                     r"(?:education(?:al)? (?:status|level)|level of education)", text):
         return "education level"
-    if re.fullmatch(r"(?:what is your |your )?(?:graduation year|year of graduation)|"
-                    r"when (?:will you|do you expect to) graduate", text):
+    if re.fullmatch(r"(?:what is your |your )?(?:(?:expected|anticipated|intended) )?(?:graduation year|year of graduation)|"
+                    r"please include your intended graduation year for the degree or relevant learning program that you are currently pursuing or have completed|"
+                    r"(?:when|(?:which|what) year) (?:will you|do you expect to) (?:graduate|be graduating)", text):
         return "graduation year"
     return text
+
+
+def work_answer(label, kind, facts, options):
+    """Only project an unqualified preference onto the same unqualified question."""
+    field = intent(label)
+    value, source = semantic_answer(label, facts, options)
+    if not value or kind == "checkbox":
+        return None, ""
+    many = field in {"Preferred work locations", "Preferred work types"}
+    parts = [v.strip() for v in value.split(",")] if many else [value]
+    if field == "Available internship duration" and (kind == "number" or "months" in wording(label)):
+        months = re.fullmatch(r"(\d+) months?", value, re.I)
+        if not months or "months" not in wording(label):
+            return None, ""
+        if not options:
+            return months[1], source
+    if kind == "date" and not re.fullmatch(r"\d{4}-\d\d-\d\d", value):
+        return None, ""
+    if kind not in CHOICES:
+        return value, source
+    if not options or (len(parts) > 1 and kind not in MULTIPLE):
+        return None, ""
+    def normalize(option):
+        text = wording(option)
+        if field == "Preferred work types" and text in {"office", "in office", "in-office", "on site"}:
+            return "onsite"
+        if field == "Availability" and text == "immediate":
+            return "immediately"
+        if field == "Available internship duration" and "months" in wording(label):
+            return re.sub(r"^(\d+) months?$", r"\1", text)
+        return text
+    matches = [[o for o in options if normalize(o) == normalize(p)] for p in parts]
+    if any(len(m) != 1 for m in matches):
+        return None, ""
+    selected = [m[0] for m in matches]
+    return (selected if kind in MULTIPLE else selected[0]), source
 
 
 def semantic_answer(label, facts, options=()):
@@ -269,6 +393,12 @@ def semantic_answer(label, facts, options=()):
         return None, ""
     question = intent(label)
     candidates = {}
+    if not options and portfolio_or_github(label):
+        for field in ("Portfolio URL", "GitHub URL"):
+            if value := facts.get(field):
+                host = (urlsplit(value if "://" in value else "//" + value).hostname or "").casefold()
+                if host and not re.search(r"(?:^|\.)linkedin\.com$", host):
+                    return value, "profile.json → " + field
     if question in CONTACT_FIELDS and question in facts:
         candidates[question] = facts[question]
     if question == "graduation year" and "Graduation year" in facts:
@@ -284,13 +414,15 @@ def semantic_answer(label, facts, options=()):
         if intent(source) == question:
             candidates[key] = answer
 
-    if question == "start date":
+    if question in WORK_FIELDS and question in facts:
+        candidates[question] = facts[question]
+    if question == "Availability":
         immediate = [key for key in facts if key.startswith(("Form: ", "Requirement: "))
                      and re.fullmatch(r"(?:start date: |available to start )?(?:immediate|immediately)"
                                       r"(?: / as soon as possible)?", wording(key.split(": ", 1)[1]))]
         if immediate and not facts.get("Availability") and all(facts[k] == "Yes" for k in immediate):
             matches = [o for o in options if re.fullmatch(
-                r"immediate(?:ly)?(?:\s*/\s*(?:within )?\d+ days)?", wording(o))]
+                r"immediate(?:ly)?", wording(o))]
             if len(matches) == 1:
                 candidates[immediate[0]] = matches[0]
 

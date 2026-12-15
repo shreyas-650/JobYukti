@@ -186,7 +186,9 @@ def test_opt_in_and_filters(tmp_path):
                    dict(description="You must graduate in 2025.")]:
         assert not auto_fit(dict(job, **change), profile)
     set_auto(tmp_path, True)
-    assert approve(tmp_path, [job], job, row["version"], automatic=True, open_page=mock.open)["status"] == "Applied"
+    with pytest.raises(ValueError, match="off"):
+        approve(tmp_path, [job], job, row["version"], automatic=True, open_page=mock.open)
+    assert mock.posts == 0 and not locked(records(tmp_path, [job])[key(job)])
 
 
 def test_exact_confirmed_sources_and_url_validation(tmp_path):
@@ -278,9 +280,10 @@ def test_preview_separates_failed_missing_and_optional(tmp_path):
 
 @pytest.mark.parametrize("platform", ["Lever", "Greenhouse"])
 def test_optional_fields_allow_review_and_do_not_send(tmp_path, platform, monkeypatch):
+    from functools import partial
     from pathlib import Path
     from streamlit.testing.v1 import AppTest
-    from jobyukti.ui import application_review
+    from jobyukti.ui import application_review, website
     profile, job = setup(tmp_path, platform)
     profile["facts"]["Portfolio URL"] = fact("https://example.test/work")
     profile["facts"]["Form: Preferred First Name"] = fact("Ex")
@@ -299,11 +302,16 @@ def test_optional_fields_allow_review_and_do_not_send(tmp_path, platform, monkey
         "candidate@example.test", "Ex", "https://example.test/work", None]
     assert row["fields"][-1]["label"] == "Cover letter"
     monkeypatch.setattr(application_review, "saved_jobs", lambda _: [job])
+    monkeypatch.setattr(website, "check_website", partial(website.check_website, open_page=mock.open))
     source = "from pathlib import Path\nfrom jobyukti.ui.application_review import render_queue\nrender_queue(Path(" + repr(str(tmp_path)) + "))"
     app = AppTest.from_string(source, default_timeout=30).run()
     assert not app.exception and not app.error
     assert any(e.label.startswith("Optional questions (1)") for e in app.expander)
-    assert not next(b for b in app.button if b.label == "Approve").disabled
+    assert not any(b.label == "Check website" for b in app.button)
+    assert not app.exception and not app.error
+    assert next(b for b in app.button if b.label == "Submit now").disabled
+    next(c for c in app.checkbox if c.label.startswith("I reviewed")).check().run()
+    assert not next(b for b in app.button if b.label == "Submit now").disabled
     assert mock.posts == 0 and not auto_enabled(tmp_path)
 
 
@@ -393,11 +401,18 @@ def test_review_screen_approval_and_summary(tmp_path, monkeypatch):
     prepare(tmp_path, [job], job, open_page=mock.open)
     monkeypatch.setattr(application_review, "saved_jobs", lambda _: [job])
     monkeypatch.setattr(application_review, "approve", partial(approve, open_page=mock.open))
+    from jobyukti.ui import website
+    monkeypatch.setattr(website, "check_website", partial(website.check_website, open_page=mock.open))
     source = "from pathlib import Path\nfrom jobyukti.ui.application_review import render_queue\nrender_queue(Path(" + repr(str(tmp_path)) + "))"
     app = AppTest.from_string(source, default_timeout=60).run()
     assert not app.exception and not app.toggle and not auto_enabled(tmp_path)
     assert len(app.table[0].value) == 7 and mock.posts == 0
-    next(b for b in app.button if b.label == "Approve").click().run()
+    assert not any(b.label == "Check website" for b in app.button)
+    assert not app.exception and mock.posts == 0
+    assert next(b for b in app.button if b.label == "Submit now").disabled
+    next(c for c in app.checkbox if c.label.startswith("I reviewed")).check().run()
+    assert not mock.posts
+    next(b for b in app.button if b.label == "Submit now").click().run()
     assert not app.exception and mock.posts == 1
     assert not app.exception
     assert records(tmp_path, [job])[key(job)]["status"] == "Applied"
@@ -436,10 +451,10 @@ def test_automatic_queue_routes_jobs_and_honors_switch(tmp_path, monkeypatch):
     queue.auto_next(tmp_path, jobs)
     queue.auto_next(tmp_path, jobs)
     rows = records(tmp_path, jobs)
-    assert rows[key(job)]["status"] == "Applied" and mock.posts == 1
+    assert rows[key(job)]["status"] == READY and rows[key(job)]["signature"] and not mock.posts
     assert rows[key(outside)]["status"] == READY and not rows[key(outside)]["signature"]
     queue.auto_next(tmp_path, jobs)
-    assert mock.posts == 1
+    assert not mock.posts and not locked(records(tmp_path, jobs)[key(job)])
 def test_visible_challenge_only():
     from jobyukti.application_forms import browser_page, challenge
     with browser_page() as page:
@@ -538,7 +553,7 @@ def test_saved_contact_confirmation_to_greenhouse(tmp_path, monkeypatch):
     app = AppTest.from_file(str(Path(__file__).parents[2] / "jobyukti/ui/app.py"), default_timeout=30).run()
     next(b for b in app.sidebar.button if b.label == "Profile").click().run()
     next(w for w in app.text_input if w.label == "Country").set_value("India")
-    next(w for w in app.button if w.label == "Confirm and save contact details").click().run()
+    next(w for w in app.button if w.label == "Save details").click().run()
     assert not app.exception and not app.error
     saved = read_profile(editor)[0]
     assert saved["facts"]["First name"] == profile["facts"]["First name"]
